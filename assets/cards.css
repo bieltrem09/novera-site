@@ -1,0 +1,33 @@
+/* Animação dos cards: o conteúdo se completa uma vez quando o card aparece. Só transform e opacity.
+   O estado inicial depende de .cards-on, que o script liga; sem ele tudo já está no estado final. */
+.panel, .kind, .vs-col, .ruler-card { transition: translate .24s cubic-bezier(.23, 1, .32, 1), box-shadow .24s ease; }
+.scene { overflow: hidden; }
+.scene-img { display: block; overflow: hidden; border-radius: 20px; }
+.scene-img img { border-radius: 0; transition: scale .5s cubic-bezier(.23, 1, .32, 1); }
+
+.meter span, .split-mini span, .evo-bar span, .kind-bar span { transform-origin: left center; }
+.cards-on :is(.meter, .split-mini, .evo-bar, .kind-bar) span { transform: scaleX(0); transition: transform .7s cubic-bezier(.23, 1, .32, 1) .2s; }
+.cards-on :is(.split-mini, .evo-bar, .kind-bar) span + span { transition-delay: .4s; }
+.cards-on .is-in :is(.meter, .split-mini, .evo-bar, .kind-bar) span { transform: none; }
+
+.cards-on :is(.queue, .vs-col ul) li { opacity: 0; transform: translateY(8px); transition: opacity .4s cubic-bezier(.23, 1, .32, 1), transform .4s cubic-bezier(.23, 1, .32, 1); }
+.cards-on .is-in :is(.queue, .vs-col ul) li,
+.cards-on .vs-col.is-in li { opacity: 1; transform: none; }
+.cards-on .is-in li:nth-child(1) { transition-delay: .2s; }
+.cards-on .is-in li:nth-child(2) { transition-delay: .27s; }
+.cards-on .is-in li:nth-child(3) { transition-delay: .34s; }
+.cards-on .is-in li:nth-child(4) { transition-delay: .41s; }
+.cards-on .is-in li:nth-child(5) { transition-delay: .48s; }
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover, .kind:hover { translate: 0 -4px; box-shadow: 0 16px 32px -20px rgb(10 10 10 / .25); }
+  .scene:hover img { scale: 1.03; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .float-card { animation: float-in .5s cubic-bezier(.23, 1, .32, 1) .8s both; }
+  @keyframes float-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel:hover, .kind:hover { translate: none; }
+  .scene:hover img { scale: none; }
+}

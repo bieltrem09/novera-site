@@ -4,24 +4,6 @@
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Menu do celular
-  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu');
-  function fechar(devolverFoco) {
-    nav.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = 'Menu';
-    if (devolverFoco) btn.focus();
-  }
-  btn.addEventListener('click', function () {
-    var aberto = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(aberto));
-    btn.textContent = aberto ? 'Fechar' : 'Menu';
-  });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) fechar(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('open')) fechar(true);
-  });
-
   // Régua de parcelas: 36 traços, cada um vale 10 parcelas (360 no total)
   var ruler = document.getElementById('ruler');
   var total = 36;
@@ -34,7 +16,7 @@
   var estados = [
     { paid: 4, gone: 0, texto: 'Cada traço são 10 parcelas. Os pretos já foram pagos.' },
     { paid: 4, gone: 0, texto: '38 de 360 parcelas pagas. Saldo devedor de R$ 286.222,22.' },
-    { paid: 4, gone: 3, texto: 'Com um valor extra por mês, as parcelas do fim deixam de existir.' }
+    { paid: 4, gone: 8, juros: 'R$ 289.062', prazo: '241 parcelas', texto: 'Com R$ 300 a mais por mês, 81 parcelas do fim deixam de existir.' }
   ];
   var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
   var legenda = document.getElementById('ruler-note');
@@ -47,11 +29,13 @@
     }
     steps.forEach(function (s, j) { s.classList.toggle('is-on', j === idx); });
     if (legenda) legenda.textContent = e.texto;
+    document.getElementById('ruler-juros').textContent = e.juros || 'R$ 386.216';
+    document.getElementById('ruler-prazo').textContent = e.prazo || '322 parcelas';
   }
   aplicar(0);
 
   // Movimento só quando permitido e com GSAP carregado
-  if (!reduce && window.gsap) {
+  if (!reduce && window.gsap && window.ScrollTrigger) {
     var gsap = window.gsap;
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
 
@@ -60,11 +44,14 @@
       .fromTo('.reveal-hero', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.1);
 
     // Revelações ao rolar, uma vez, com pouco deslocamento
-    gsap.utils.toArray('.reveal').forEach(function (el) {
-      gsap.fromTo(el, { opacity: 0, y: 28 }, {
-        opacity: 1, y: 0, duration: 1, ease: 'power3.out', clearProps: 'transform',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-      });
+    // Em lotes: cards da mesma fileira entram um depois do outro
+    window.ScrollTrigger.batch('.reveal', {
+      start: 'top 88%', once: true,
+      onEnter: function (lote) {
+        gsap.fromTo(lote, { opacity: 0, y: 20 }, {
+          opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, clearProps: 'transform'
+        });
+      }
     });
 
     // Passo a passo: a régua muda quando cada passo chega ao centro da tela
@@ -105,7 +92,7 @@
   });
 
   // Sem movimento ou sem GSAP: tudo visível, no estado final
-  if (reduce || !window.gsap) {
+  if (reduce || !window.gsap || !window.ScrollTrigger) {
     document.querySelectorAll('.reveal, .reveal-hero').forEach(function (el) { el.style.opacity = 1; });
     root.classList.remove('js');
   }

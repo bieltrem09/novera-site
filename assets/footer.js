@@ -72,7 +72,7 @@
     return;
   }
 
-  // Com movimento: as letras sobem uma vez, quando metade do rodapé está na tela
+  // Com movimento: as letras sobem uma vez, quando a palavra chega à tela
   word.classList.add('wm-pending');
   var tocou = false;
   function tocar() {
@@ -91,11 +91,11 @@
 
   var observador = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (e) {
-      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+      if (e.isIntersecting && e.intersectionRatio >= 0.4) {
         tocar();
         observador.disconnect();
       }
     });
-  }, { threshold: [0, 0.5, 1] });
-  observador.observe(foot);
+  }, { threshold: [0, 0.4, 1] });
+  observador.observe(word);
 })();

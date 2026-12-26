@@ -8,18 +8,48 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/novera.css">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../assets/nav.css">
+<link rel="stylesheet" href="../assets/cards.css">
 <link rel="stylesheet" href="../assets/footer.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>Novera</a>
-    <p class="flag">Demonstração com dados fictícios</p>
-    <nav aria-label="Principal">
-      <a class="back" href="../index.html">Voltar ao site</a>
-      <a class="btn btn-primary btn-sm" href="../lp/index.html">Quero usar a Novera</a>
+<header class="nv">
+  <div class="nv-in">
+    <a class="nv-brand" href="../index.html" aria-label="Novera, início"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>Novera</a>
+    <nav class="nv-menu" id="nv-menu" aria-label="Principal">
+      <ul class="nv-list">
+        <li class="nv-item">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-produto">Produto<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel nv-panel-wide" id="nv-produto">
+            <ul>
+              <li><a href="../index.html#o-que-e"><strong>O que é a Novera</strong><span>Para quem serve e o que resolve</span></a></li>
+              <li><a href="../index.html#painel"><strong>O painel do contrato</strong><span>Saldo, parcelas e juros em uma tela</span></a></li>
+              <li><a href="../index.html#como-funciona"><strong>Como funciona</strong><span>Do cadastro à simulação, em três passos</span></a></li>
+              <li><a href="../index.html#tipos"><strong>Tipos de contrato</strong><span>Imóvel, veículo e empréstimo</span></a></li>
+            </ul>
+            <a class="nv-card" href="#conteudo"><img src="../assets/img/pessoa-celular.webp" width="1200" height="1500" loading="lazy" alt=""><span><strong>Testar a demonstração</strong>Com dados fictícios, sem cadastro</span></a>
+          </div>
+        </li>
+        <li class="nv-item">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-entender">Entender<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel" id="nv-entender">
+            <ul>
+              <li><a href="../index.html#evolucao"><strong>Por que a dívida demora a cair</strong><span>Quanto de cada parcela é juro</span></a></li>
+              <li><a href="../index.html#sistemas"><strong>SAC ou Price</strong><span>A diferença entre os dois sistemas</span></a></li>
+              <li><a href="../index.html#antecipar"><strong>Antes de antecipar</strong><span>Quatro pontos para conferir</span></a></li>
+              <li><a href="../index.html#perguntas"><strong>Perguntas frequentes</strong><span>Dúvidas sobre dados, valores e acesso</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nv-item"><a class="nv-link" href="../index.html#dados">Seus dados</a></li>
+        <li class="nv-item"><a class="nv-link" href="#contato">Contato</a></li>
+        <li class="nv-item nv-only-mobile"><a class="nv-link" href="#conteudo">Demonstração</a></li>
+        <li class="nv-item nv-only-mobile"><a class="nv-link" href="../lp/index.html">Entrar na lista</a></li>
+      </ul>
     </nav>
+    <a class="nv-btn" href="../lp/index.html">Acesso antecipado</a>
+    <button class="nv-toggle" type="button" aria-expanded="false" aria-controls="nv-menu" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -27,7 +57,7 @@
   <noscript><p class="card">Esta demonstração precisa de JavaScript para funcionar.</p></noscript>
 
   <div class="page-head">
-    <h1>Seus financiamentos</h1>
+    <div><p class="flag">Demonstração com dados fictícios</p><h1>Seus financiamentos</h1></div>
     <div class="head-actions">
       <button type="button" class="btn btn-ghost btn-sm" id="btn-restore">Restaurar exemplo</button>
       <button type="button" class="btn btn-primary btn-sm" id="btn-add">Adicionar contrato</button>
@@ -138,27 +168,35 @@
     <div class="foot-top">
       <div class="foot-brand">
         <div class="foot-brand-row"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>Novera</div>
-        <p>Controle de financiamentos de imóvel, veículo e empréstimo. Veja saldo, juros e o efeito de cada antecipação numa tela só.</p>
+        <p>Software para acompanhar financiamentos de imóvel, veículo e empréstimo. Mostra quanto você ainda deve, quanto é juro e o que muda se pagar antes.</p>
         <a class="btn btn-primary btn-sm" href="../lp/index.html">Quero acesso antecipado</a>
       </div>
       <div class="foot-cols">
         <nav aria-label="Produto">
           <h3>Produto</h3>
           <ul>
-          <li><a href="../index.html#como-funciona">Como funciona</a></li>
-          <li><a href="../index.html#recursos">Recursos</a></li>
-          <li><a href="../index.html#sistemas">SAC e Price</a></li>
-          <li><a href="#conteudo">Demonstração</a></li>
+            <li><a href="../index.html#o-que-e">O que é a Novera</a></li>
+            <li><a href="../index.html#painel">Painel do contrato</a></li>
+            <li><a href="../index.html#como-funciona">Como funciona</a></li>
+            <li><a href="../index.html#tipos">Tipos de contrato</a></li>
+            <li><a href="#conteudo">Demonstração</a></li>
           </ul>
         </nav>
-        <nav aria-label="Acesso">
-          <h3>Acesso</h3>
+        <nav aria-label="Entender">
+          <h3>Entender</h3>
           <ul>
-          <li><a href="../lp/index.html">Lista antecipada</a></li>
-          <li><a href="../lp/index.html#faq">Perguntas frequentes</a></li>
-          <li><a href="../index.html#dados">Seus dados</a></li>
+            <li><a href="../index.html#evolucao">Juros em cada parcela</a></li>
+            <li><a href="../index.html#sistemas">SAC ou Price</a></li>
+            <li><a href="../index.html#antecipar">Antes de antecipar</a></li>
+            <li><a href="../index.html#dados">Seus dados</a></li>
+            <li><a href="../lp/index.html#faq">Perguntas frequentes</a></li>
           </ul>
         </nav>
+        <div class="foot-contact" id="contato">
+          <h3>Contato</h3>
+          <ul data-contato><li>O e-mail de atendimento da Novera será publicado aqui.</li></ul>
+          <p>Nunca pedimos senha de banco, código por mensagem ou pagamento para entrar na lista.</p>
+        </div>
       </div>
     </div>
     <div class="foot-band">
@@ -168,7 +206,13 @@
     <div class="foot-wordmark" data-word="NOVERA" role="img" aria-label="Novera">
       <div class="wm-word"><div class="wm-row"></div></div>
     </div>
-    <p class="foot-legal">© <span data-year>2026</span> Novera. Não somos banco: ajudamos a acompanhar contratos que você já tem.</p>
+    <div class="foot-legal">
+      <div>
+        <p>A Novera não é banco, não concede crédito e não dá consultoria financeira. Os cálculos são estimativas e não incluem seguros, tarifas nem correção por TR. O valor oficial é o da instituição credora.</p>
+        <p>© <span data-year>2026</span> Novera.</p>
+      </div>
+      <a href="#conteudo">Voltar ao topo</a>
+    </div>
   </div>
 </footer>
 
@@ -204,6 +248,9 @@
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="demo.js"></script>
 <script src="../assets/motion.js"></script>
+<script src="../assets/contato.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/cards.js"></script>
 <script src="../assets/footer.js"></script>
 </body>
 </html>

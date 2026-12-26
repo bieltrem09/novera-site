@@ -1,12 +1,15 @@
 /* Rodapé da Novera: palavra gigante com reflexo, status e horário.
    Versão em HTML e CSS puros, adaptada do componente "Wordmark Reveal Footer" (21st.dev).
-   Usa as variáveis --ink, --muted, --bg, --line, --lime e --pad, com valores de reserva para as páginas que não as definem. */
+   As cores são definidas aqui dentro, em fundo preto, para ficarem iguais nas três páginas. */
 
 .site-foot {
+  /* Bloco preto: as mesmas variáveis do site, invertidas só aqui dentro */
+  --bg: #0a0a0a; --ink: #f6f5f1; --muted: #a6a69d; --line: #2b2b28; --lime: #c6f432;
   position: relative;
-  background: var(--bg, #f6f5f1);
-  color: var(--ink, #0a0a0a);
-  border-top: 1px solid var(--line, #e3e2dc);
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.6 'Instrument', system-ui, sans-serif;
+  border-radius: 32px 32px 0 0;
   overflow: hidden;
 }
 .foot-wrap {
@@ -18,7 +21,7 @@
 /* Topo: marca à esquerda, colunas de links à direita */
 .foot-top {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: clamp(40px, 6vw, 96px);
 }
 .foot-brand-row {
@@ -27,19 +30,30 @@
 }
 .foot-brand-row svg { width: 28px; height: 28px; }
 .foot-brand p { margin: 16px 0 0; color: var(--muted, #66665f); max-width: 30em; }
-.foot-brand .btn { margin-top: 24px; }
+.foot-brand .btn { margin-top: 24px; color: #0a0a0a; }
 
-.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.foot-cols { display: grid; grid-template-columns: 1fr 1.15fr 1.35fr; gap: 32px; }
 .foot-cols h3 {
   margin: 0 0 16px;
-  font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #66665f);
+  font: 600 1rem/1.4 'Instrument', system-ui, sans-serif; letter-spacing: -0.01em; color: var(--ink);
 }
-.foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .foot-cols a {
-  text-decoration: none; color: var(--ink, #0a0a0a); opacity: .82;
-  transition: opacity .2s cubic-bezier(.23, 1, .32, 1);
+  display: inline-block; padding: 5px 0; text-decoration: none; color: var(--muted);
+  transition: color .2s ease;
 }
-.foot-cols a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.foot-cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Contato, preenchido por contato.js */
+.foot-contact { scroll-margin-top: 96px; }
+.foot-contact ul { gap: 14px; }
+.foot-contact li > span { display: block; font-size: .88rem; color: var(--muted); }
+.foot-contact li > a { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.foot-contact p { margin: 0; color: var(--muted); }
+.foot-contact p + p, .foot-contact ul + p { margin-top: 14px; font-size: .9rem; }
+.foot-copy { display: block; min-height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: 500 .86rem/1 'Instrument', system-ui, sans-serif; cursor: pointer; transition: border-color .2s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
+.foot-copy:hover { border-color: var(--ink); }
+.foot-copy:active { transform: scale(.97); }
 
 /* Faixa: status e horário */
 .foot-band {
@@ -55,7 +69,7 @@
 .foot-dot {
   position: relative; flex: none;
   width: 10px; height: 10px; border-radius: 50%;
-  background: var(--ink, #0a0a0a);
+  background: var(--lime);
 }
 .foot-halo {
   position: absolute; inset: 0; border-radius: 50%;
@@ -117,14 +131,21 @@
   .wm-g:hover .wm-glyph { transform: translateY(-6px); }
 }
 
-.foot-legal { margin: 24px 0 0; padding-bottom: 28px; font-size: .86rem; color: var(--muted, #66665f); }
+.foot-legal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; margin: 24px 0 0; padding-bottom: 32px; font-size: .88rem; color: var(--muted); }
+.foot-legal p { margin: 0; max-width: 62em; }
+.foot-legal p + p { margin-top: 8px; }
+.foot-legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.foot-legal a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Responsivo */
 @media (max-width: 900px) {
   .foot-top { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 480px) {
-  .foot-cols { gap: 24px; }
+@media (max-width: 640px) {
+  .site-foot { border-radius: 24px 24px 0 0; }
+  .foot-cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .foot-contact { grid-column: 1 / -1; }
+  .foot-legal { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -38,21 +38,6 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); max-width: 18ch; text-wrap: balance;
 h3 { font-size: 1.2rem; letter-spacing: -0.015em; line-height: 1.25; }
 p { margin: 0; }
 
-/* Cabeçalho */
-.top {
-  position: sticky; top: 0; z-index: 20;
-  background: rgb(246 245 241 / 0.88);
-  backdrop-filter: saturate(1.2) blur(12px);
-  -webkit-backdrop-filter: saturate(1.2) blur(12px);
-}
-.top-in { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.02em; text-decoration: none; }
-.brand-mark { width: 28px; height: 28px; }
-#menu { display: flex; align-items: center; gap: 28px; }
-#menu a:not(.btn) { font-size: 0.95rem; text-decoration: none; color: var(--muted); transition: color .2s; }
-#menu a:not(.btn):hover { color: var(--ink); }
-.menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: .95rem; color: var(--ink); cursor: pointer; }
-
 /* Botões */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -190,34 +175,50 @@ p { margin: 0; }
 .qa details[open] summary::after { transform: rotate(45deg); }
 .qa details p { color: var(--muted); max-width: 36em; padding-bottom: 22px; }
 
+/* O que é, antes de antecipar */
+section[id] { scroll-margin-top: 40px; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 7vw, 112px); align-items: start; }
+.about-text { display: grid; gap: 20px; font-size: 1.14rem; color: var(--muted); max-width: 34em; }
+.about-text p:first-child { color: var(--ink); }
+.rows-top { margin-top: 0; }
+.tab-text p + p { margin-top: 14px; }
+
+/* Juros e abate ao longo do contrato */
+.evo { margin-top: 56px; padding: clamp(24px, 4vw, 44px); background: #fff; border-radius: 24px; }
+.evo-key { display: flex; gap: 24px; margin-bottom: 12px; font-size: .92rem; color: var(--muted); }
+.evo-key span { display: inline-flex; align-items: center; gap: 8px; }
+.evo-key i { width: 12px; height: 12px; border-radius: 4px; }
+.k-juro { background: #d6d5cd; }
+.k-abate { background: var(--ink); }
+.evo-list { list-style: none; margin: 0; padding: 0; }
+.evo-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 140px 140px; gap: 24px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+.evo-n { font-weight: 600; white-space: nowrap; }
+.evo-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; }
+.evo-bar span:first-child { background: #d6d5cd; }
+.evo-bar span:last-child { background: var(--ink); }
+.evo-v { font-size: .92rem; color: var(--muted); text-align: right; }
+.evo-v b { font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+
 /* Revelações (ativas só com JS e movimento permitido) */
 .js .reveal, .js .reveal-hero { opacity: 0; }
 
 /* Responsivo */
 @media (max-width: 1024px) {
-  #menu { gap: 20px; }
   .split { grid-template-columns: 1fr; }
   .split-head { position: static; }
   .trust { grid-template-columns: 1fr 1fr; }
   .trust > div:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) {
-  #menu {
-    position: absolute; top: 72px; left: 0; right: 0;
-    flex-direction: column; align-items: stretch; gap: 0;
-    padding: 8px var(--pad) 24px; background: var(--bg); border-bottom: 1px solid var(--line);
-    display: none;
-  }
-  #menu.open { display: flex; }
-  #menu a:not(.btn) { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; color: var(--ink); }
-  #menu .btn { margin-top: 20px; }
-  .menu-btn { display: inline-flex; }
   .hero-grid, .final-grid { grid-template-columns: 1fr; }
   .hero-media { aspect-ratio: 4 / 4.4; }
   .compare { grid-template-columns: 1fr; }
   .sys > p { min-height: 0; }
   .panels { grid-template-columns: 1fr; }
-  .tabpanel, .faq-main { grid-template-columns: 1fr; }
+  .tabpanel, .faq-main, .about { grid-template-columns: minmax(0, 1fr); }
+  .evo-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
+  .evo-n, .evo-bar { grid-column: 1 / -1; }
+  .evo-v { text-align: left; }
 }
 @media (max-width: 560px) {
   .trust { grid-template-columns: 1fr; }

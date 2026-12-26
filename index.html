@@ -8,26 +8,49 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/img/pessoa-celular.webp" as="image">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/cards.css">
 <link rel="stylesheet" href="assets/footer.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="index.html" aria-label="Novera, início">
-      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#c6f432"/><path fill="#0a0a0a" d="M7 8h3.6v14H7zM13.2 11.5h3.6V22h-3.6zM19.4 15H23v7h-3.6z"/></svg>
-      Novera
-    </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" aria-label="Principal">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#recursos">Recursos</a>
-      <a href="#sistemas">SAC e Price</a>
-      <a href="#dados">Seus dados</a>
-      <a href="demo/index.html">Demonstração</a>
-      <a class="btn btn-lime btn-sm" href="lp/index.html">Acesso antecipado</a>
+<header class="nv">
+  <div class="nv-in">
+    <a class="nv-brand" href="index.html" aria-label="Novera, início"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>Novera</a>
+    <nav class="nv-menu" id="nv-menu" aria-label="Principal">
+      <ul class="nv-list">
+        <li class="nv-item">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-produto">Produto<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel nv-panel-wide" id="nv-produto">
+            <ul>
+              <li><a href="#o-que-e"><strong>O que é a Novera</strong><span>Para quem serve e o que resolve</span></a></li>
+              <li><a href="#painel"><strong>O painel do contrato</strong><span>Saldo, parcelas e juros em uma tela</span></a></li>
+              <li><a href="#como-funciona"><strong>Como funciona</strong><span>Do cadastro à simulação, em três passos</span></a></li>
+              <li><a href="#tipos"><strong>Tipos de contrato</strong><span>Imóvel, veículo e empréstimo</span></a></li>
+            </ul>
+            <a class="nv-card" href="demo/index.html"><img src="assets/img/pessoa-celular.webp" width="1200" height="1500" loading="lazy" alt=""><span><strong>Testar a demonstração</strong>Com dados fictícios, sem cadastro</span></a>
+          </div>
+        </li>
+        <li class="nv-item">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-entender">Entender<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel" id="nv-entender">
+            <ul>
+              <li><a href="#evolucao"><strong>Por que a dívida demora a cair</strong><span>Quanto de cada parcela é juro</span></a></li>
+              <li><a href="#sistemas"><strong>SAC ou Price</strong><span>A diferença entre os dois sistemas</span></a></li>
+              <li><a href="#antecipar"><strong>Antes de antecipar</strong><span>Quatro pontos para conferir</span></a></li>
+              <li><a href="#perguntas"><strong>Perguntas frequentes</strong><span>Dúvidas sobre dados, valores e acesso</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nv-item"><a class="nv-link" href="#dados">Seus dados</a></li>
+        <li class="nv-item"><a class="nv-link" href="#contato">Contato</a></li>
+        <li class="nv-item nv-only-mobile"><a class="nv-link" href="demo/index.html">Demonstração</a></li>
+        <li class="nv-item nv-only-mobile"><a class="nv-link" href="lp/index.html">Entrar na lista</a></li>
+      </ul>
     </nav>
+    <a class="nv-btn" href="lp/index.html">Acesso antecipado</a>
+    <button class="nv-toggle" type="button" aria-expanded="false" aria-controls="nv-menu" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -37,7 +60,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 class="reveal-hero">Quanto ainda falta pagar no seu financiamento?</h1>
-        <p class="hero-sub reveal-hero">A Novera junta saldo, juros e parcelas de todos os seus contratos em uma tela. E mostra o que deixa de existir quando você antecipa.</p>
+        <p class="hero-sub reveal-hero">A Novera reúne o saldo devedor, os juros e as parcelas de todos os seus contratos em uma tela. Antes de pagar um valor extra, você vê quantos meses e quanto de juro deixam de existir.</p>
         <div class="hero-actions reveal-hero">
           <a class="btn btn-lime" href="lp/index.html">Quero acesso antecipado</a>
           <a class="btn-text" href="#como-funciona">Ver como funciona</a>
@@ -55,16 +78,27 @@
     </div>
   </section>
 
+  <section class="section" id="o-que-e" aria-labelledby="oque-titulo">
+    <div class="wrap about">
+      <h2 id="oque-titulo" class="reveal">Um lugar para entender o que você deve</h2>
+      <div class="about-text reveal">
+        <p>O boleto diz quanto pagar este mês. Ele quase nunca diz quanto falta no total, quanto do valor é juro ou o que acontece se você pagar um pouco a mais.</p>
+        <p>A Novera é um software que responde a essas três perguntas. Você informa os dados do contrato e acompanha a dívida parcela por parcela, do primeiro mês até a quitação.</p>
+        <p>Serve para quem tem um financiamento só e também para quem divide o orçamento entre a casa, o carro e um empréstimo, cada um com sua taxa e seu vencimento.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="painel" aria-labelledby="painel-titulo">
     <div class="wrap">
       <h2 id="painel-titulo" class="reveal">Tudo o que você precisa ver, numa tela</h2>
-      <p class="lead reveal">Três leituras do mesmo contrato. Os números são de um exemplo.</p>
+      <p class="lead reveal">Quanto falta, o que vence em seguida e para onde vai o dinheiro de cada parcela. São as três leituras que você consulta no dia a dia, aqui com números de exemplo.</p>
       <div class="panels">
         <article class="panel reveal">
           <p class="panel-k">Saldo devedor</p>
           <p class="panel-v num">R$ 286.222</p>
           <div class="meter" role="img" aria-label="Cerca de 10% do valor financiado já quitado"><span style="width: 10.5%"></span></div>
-          <p class="panel-s">Cerca de 10% do valor financiado já quitado.</p>
+          <p class="panel-s">De R$ 320.000 financiados, R$ 33.778 já foram quitados. A barra avança a cada parcela marcada como paga.</p>
         </article>
         <article class="panel reveal">
           <p class="panel-k">Próximas parcelas</p>
@@ -73,11 +107,12 @@
             <li><span>Parcela 39</span><span class="num">10/07</span><span class="tag">A vencer</span></li>
             <li><span>Parcela 40</span><span class="num">10/08</span><span class="tag">A vencer</span></li>
           </ul>
+          <p class="panel-s">Data e situação de cada parcela, em ordem. Marcou como paga, o saldo é recalculado.</p>
         </article>
         <article class="panel reveal">
           <p class="panel-k">Juros e abate na primeira parcela</p>
           <div class="split-mini" role="img" aria-label="Na primeira parcela de um exemplo, a maior parte vai para os juros e uma parte pequena abate a dívida."><span class="sm-juros"></span><span class="sm-abate"></span></div>
-          <p class="panel-s">Num exemplo de R$ 300.000 em 360 meses, a 10% ao ano, quase tudo vai para o juro no começo.</p>
+          <p class="panel-s">De uma parcela de R$ 2.537,67, R$ 2.392,24 são juros e R$ 145,43 abatem a dívida. Exemplo de R$ 300.000 em 360 meses, a 10% ao ano, na Price.</p>
         </article>
       </div>
     </div>
@@ -90,28 +125,71 @@
         <ol class="steps">
           <li class="step is-on">
             <h3>Cadastre o contrato</h3>
-            <p>Valor financiado, taxa, prazo e sistema de amortização. Não pedimos senha do banco.</p>
+            <p>Informe valor financiado, taxa de juros, prazo e sistema de amortização. Está tudo no contrato ou no extrato do financiamento. Não pedimos senha do banco.</p>
           </li>
           <li class="step">
             <h3>Acompanhe o saldo</h3>
-            <p>Veja quanto ainda deve, quanto é juro e quantas parcelas já foram pagas.</p>
+            <p>A cada parcela paga, veja quanto ainda deve, quanto ainda vai pagar de juros e em que mês o contrato termina.</p>
           </li>
           <li class="step">
             <h3>Antecipe e compare</h3>
-            <p>Escolha um valor extra por mês e veja as parcelas do fim saírem do cronograma.</p>
+            <p>Escolha um valor extra por mês e compare. No exemplo, R$ 300 a mais eliminam 81 parcelas do fim e R$ 97.154 em juros.</p>
           </li>
         </ol>
       </div>
 
       <figure class="ruler-card reveal" aria-labelledby="ruler-titulo">
-        <figcaption id="ruler-titulo" class="ruler-title">Apartamento de exemplo, 360 parcelas</figcaption>
+        <figcaption id="ruler-titulo" class="ruler-title">Apartamento de exemplo: R$ 320.000 em 360 parcelas, SAC, 10,5% ao ano</figcaption>
         <div class="ruler" id="ruler" aria-hidden="true"></div>
         <p class="ruler-note" id="ruler-note" aria-live="polite">Cada traço são 10 parcelas.</p>
         <dl class="ruler-foot">
-          <div><dt>Juros ainda a pagar</dt><dd class="num">R$ 386.216</dd></div>
-          <div><dt>Prazo restante</dt><dd class="num">360 parcelas</dd></div>
+          <div><dt>Juros ainda a pagar</dt><dd class="num" id="ruler-juros">R$ 386.216</dd></div>
+          <div><dt>Prazo restante</dt><dd class="num" id="ruler-prazo">322 parcelas</dd></div>
         </dl>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="evolucao" aria-labelledby="evo-titulo">
+    <div class="wrap">
+      <h2 id="evo-titulo" class="reveal">Por que a dívida demora a cair</h2>
+      <p class="lead reveal">O juro é cobrado sobre o que você ainda deve. No começo a dívida é grande, então quase toda a parcela vira juro e só uma parte pequena abate o saldo. Com o tempo, essa proporção se inverte.</p>
+      <div class="evo">
+        <p class="evo-key" aria-hidden="true"><span><i class="k-juro"></i>Juros</span><span><i class="k-abate"></i>Abate da dívida</span></p>
+        <ol class="evo-list">
+          <li class="evo-row">
+            <span class="evo-n">Parcela 1</span>
+            <span class="evo-bar" aria-hidden="true"><span style="flex:94.3"></span><span style="flex:5.7"></span></span>
+            <span class="evo-v num"><b>R$ 2.392</b> de juros</span>
+            <span class="evo-v num"><b>R$ 145</b> de abate</span>
+          </li>
+          <li class="evo-row">
+            <span class="evo-n">Parcela 120</span>
+            <span class="evo-bar" aria-hidden="true"><span style="flex:85.3"></span><span style="flex:14.7"></span></span>
+            <span class="evo-v num"><b>R$ 2.163</b> de juros</span>
+            <span class="evo-v num"><b>R$ 374</b> de abate</span>
+          </li>
+          <li class="evo-row">
+            <span class="evo-n">Parcela 240</span>
+            <span class="evo-bar" aria-hidden="true"><span style="flex:61.8"></span><span style="flex:38.2"></span></span>
+            <span class="evo-v num"><b>R$ 1.567</b> de juros</span>
+            <span class="evo-v num"><b>R$ 971</b> de abate</span>
+          </li>
+          <li class="evo-row">
+            <span class="evo-n">Parcela 300</span>
+            <span class="evo-bar" aria-hidden="true"><span style="flex:38.4"></span><span style="flex:61.6"></span></span>
+            <span class="evo-v num"><b>R$ 974</b> de juros</span>
+            <span class="evo-v num"><b>R$ 1.563</b> de abate</span>
+          </li>
+          <li class="evo-row">
+            <span class="evo-n">Parcela 360</span>
+            <span class="evo-bar" aria-hidden="true"><span style="flex:0.8"></span><span style="flex:99.2"></span></span>
+            <span class="evo-v num"><b>R$ 20</b> de juros</span>
+            <span class="evo-v num"><b>R$ 2.518</b> de abate</span>
+          </li>
+        </ol>
+      </div>
+      <p class="note reveal">Exemplo: R$ 300.000 em 360 meses, a 10% ao ano, na tabela Price, com parcela fixa de R$ 2.537,67. Aqui, a dívida só chega à metade na parcela 280, e os juros somam R$ 613.562 até o fim.</p>
     </div>
   </section>
 
@@ -127,33 +205,43 @@
         <div class="tabpanel" role="tabpanel" id="p-imovel" aria-labelledby="tab-imovel">
           <div class="tab-text">
             <h3>Financiamento de imóvel</h3>
-            <p>Prazos longos, que podem passar de 30 anos. No começo, boa parte da parcela vai para os juros, então o saldo cai devagar. Antecipar cedo costuma mudar mais o total.</p>
+            <p>É o contrato mais longo da maioria das famílias e pode passar de 30 anos. No começo, boa parte da parcela vai para os juros, então o saldo cai devagar.</p>
+            <p>Por isso, um valor extra nos primeiros anos costuma mudar mais o total do que o mesmo valor perto do fim.</p>
           </div>
           <dl class="tab-facts">
-            <div><dt>O que a Novera mostra</dt><dd>Saldo, juros e prazo restante, com o efeito de cada valor extra.</dd></div>
-            <div><dt>Exemplo</dt><dd>360 parcelas, sistema Price.</dd></div>
+            <div><dt>Exemplo</dt><dd>R$ 300.000 em 360 parcelas, a 10% ao ano, na tabela Price</dd></div>
+            <div><dt>Parcela</dt><dd><span class="num">R$ 2.537,67</span></dd></div>
+            <div><dt>Juros até o fim</dt><dd><span class="num">R$ 613.562</span></dd></div>
+            <div><dt>Com R$ 300 a mais por mês</dt><dd>Termina 10 anos e 6 meses antes</dd></div>
           </dl>
         </div>
         <div class="tabpanel" role="tabpanel" id="p-veiculo" aria-labelledby="tab-veiculo" hidden>
           <div class="tab-text">
             <h3>Financiamento de veículo</h3>
-            <p>Prazos mais curtos, em geral de 12 a 60 meses. Vale ver em quantos meses o carro fica quitado e quanto de juro ainda falta pagar.</p>
+            <p>Os prazos são mais curtos, em geral de 12 a 60 meses, mas as taxas costumam ser mais altas que as de imóvel.</p>
+            <p>Saber o saldo ajuda na hora de vender ou trocar de carro: o que você ainda deve entra na negociação.</p>
           </div>
           <dl class="tab-facts">
-            <div><dt>O que a Novera mostra</dt><dd>Parcelas pagas, quanto falta e em que mês o contrato termina.</dd></div>
-            <div><dt>Exemplo</dt><dd>48 parcelas, sistema SAC.</dd></div>
+            <div><dt>Exemplo</dt><dd>R$ 60.000 em 48 parcelas, a 24% ao ano, na tabela Price</dd></div>
+            <div><dt>Parcela</dt><dd><span class="num">R$ 1.880,77</span></dd></div>
+            <div><dt>Juros até o fim</dt><dd><span class="num">R$ 30.277</span></dd></div>
+            <div><dt>Com R$ 200 a mais por mês</dt><dd>Termina 6 meses antes</dd></div>
           </dl>
         </div>
         <div class="tabpanel" role="tabpanel" id="p-emprestimo" aria-labelledby="tab-emprestimo" hidden>
           <div class="tab-text">
             <h3>Empréstimo com parcelas</h3>
-            <p>Pode ser pessoal ou com garantia. Confira quanto ainda falta pagar e quanto do total já é juro, antes de decidir se vale pagar mais.</p>
+            <p>Pode ser pessoal, consignado ou com garantia. O valor costuma ser menor, mas o juro pesa mais em cada parcela.</p>
+            <p>Quando há mais de uma dívida, comparar as taxas mostra qual delas custa mais para manter.</p>
           </div>
           <dl class="tab-facts">
-            <div><dt>O que a Novera mostra</dt><dd>Saldo devedor, juros do contrato e o efeito de cada antecipação.</dd></div>
-            <div><dt>Exemplo</dt><dd>24 parcelas, sistema Price.</dd></div>
+            <div><dt>Exemplo</dt><dd>R$ 15.000 em 24 parcelas, a 45% ao ano, na tabela Price</dd></div>
+            <div><dt>Parcela</dt><dd><span class="num">R$ 899,58</span></dd></div>
+            <div><dt>Juros até o fim</dt><dd><span class="num">R$ 6.590</span></dd></div>
+            <div><dt>Com R$ 100 a mais por mês</dt><dd>Termina 3 meses antes</dd></div>
           </dl>
         </div>
+        <p class="note">As taxas são só para o exemplo. A do seu contrato pode ser bem diferente.</p>
       </div>
     </div>
   </section>
@@ -165,22 +253,23 @@
       </figure>
       <div>
         <h2 id="recursos-titulo" class="reveal">Você vê a conta, não só o boleto</h2>
+        <p class="lead reveal">Cada recurso existe para responder a uma dúvida que aparece todo mês, sem planilha e sem fórmula.</p>
         <ul class="rows">
           <li class="row reveal">
             <h3>Todos os contratos em um lugar</h3>
-            <p>Imóvel, carro, moto ou empréstimo. Cadastre uma vez e veja o total devido.</p>
+            <p>Imóvel, carro, moto ou empréstimo, mesmo de bancos diferentes. Cadastre cada um uma vez e veja o total que você deve hoje.</p>
           </li>
           <li class="row reveal">
             <h3>Vencimentos antes do atraso</h3>
-            <p>Próximas parcelas com data e situação. Marcou como paga, o saldo se atualiza.</p>
+            <p>As próximas parcelas de todos os contratos aparecem em ordem de data, com a situação de cada uma. Você sabe o que vence primeiro.</p>
           </li>
           <li class="row reveal">
             <h3>Cada parcela separada</h3>
-            <p>Juros, amortização e o saldo que sobra depois do pagamento, parcela a parcela.</p>
+            <p>Veja quanto é juro, quanto abate a dívida e qual saldo sobra depois do pagamento, da primeira à última parcela.</p>
           </li>
           <li class="row reveal">
             <h3>Simule antes de antecipar</h3>
-            <p>Compare prazo e juros com e sem o valor extra. A decisão continua sua.</p>
+            <p>Teste R$ 100, R$ 300 ou quanto couber no mês. A Novera compara prazo e juros com e sem o extra, e a decisão continua sua.</p>
           </li>
         </ul>
       </div>
@@ -190,10 +279,11 @@
   <section class="section" id="sistemas" aria-labelledby="sistemas-titulo">
     <div class="wrap">
       <h2 id="sistemas-titulo" class="reveal">SAC ou Price: a diferença está na conta</h2>
+      <p class="lead reveal">São os dois sistemas mais comuns no Brasil. O nome aparece no seu contrato e define como a parcela se comporta ao longo dos anos.</p>
       <div class="compare">
         <article class="sys reveal">
           <h3>SAC</h3>
-          <p>A amortização é igual todo mês. A parcela começa maior e cai ao longo do contrato.</p>
+          <p>O abate da dívida é igual todo mês. Como o saldo cai mais rápido, os juros diminuem e a parcela também. Pesa mais no início e alivia depois.</p>
           <dl class="figs">
             <div><dt>Primeira parcela</dt><dd class="num">R$ 1.833,33</dd></div>
             <div><dt>Última parcela</dt><dd class="num">R$ 841,67</dd></div>
@@ -202,7 +292,7 @@
         </article>
         <article class="sys reveal">
           <h3>Price</h3>
-          <p>A parcela é fixa do início ao fim. Começa menor, mas no total você paga mais juros.</p>
+          <p>A parcela é fixa do início ao fim, o que facilita o planejamento. Começa menor, mas o saldo cai mais devagar e o total de juros é maior.</p>
           <dl class="figs">
             <div><dt>Primeira parcela</dt><dd class="num">R$ 1.434,71</dd></div>
             <div><dt>Última parcela</dt><dd class="num">R$ 1.434,71</dd></div>
@@ -210,25 +300,41 @@
           </dl>
         </article>
       </div>
-      <p class="note reveal">Exemplo: R$ 100.000 em 120 meses, com 1% ao mês. Estimativa sem tarifas, seguros nem correção monetária.</p>
+      <p class="note reveal">Neste exemplo, a SAC paga R$ 11.665,14 a menos de juros. São R$ 100.000 em 120 meses, com 1% ao mês. Estimativa sem tarifas, seguros nem correção monetária.</p>
+    </div>
+  </section>
+
+  <section class="section" id="antecipar" aria-labelledby="ant-titulo">
+    <div class="wrap about">
+      <div>
+        <h2 id="ant-titulo" class="reveal">Antes de antecipar, confira quatro pontos</h2>
+        <p class="lead reveal">Pagar antes pode economizar bastante juro. Mas o melhor momento depende do contrato e da sua vida financeira.</p>
+      </div>
+      <ul class="rows rows-top">
+        <li class="row reveal"><h3>Prazo ou parcela</h3><p>Ao amortizar, em geral você escolhe entre encurtar o prazo e diminuir a parcela. Reduzir o prazo costuma cortar mais juros. Reduzir a parcela alivia o mês.</p></li>
+        <li class="row reveal"><h3>Desconto dos juros</h3><p>O Código de Defesa do Consumidor garante a redução proporcional dos juros quando você quita ou antecipa parcelas. Peça o cálculo por escrito.</p></li>
+        <li class="row reveal"><h3>Sua reserva</h3><p>O dinheiro usado para abater a dívida não volta. Antes, veja se sobra o suficiente para alguns meses de despesas e imprevistos.</p></li>
+        <li class="row reveal"><h3>A dívida mais cara primeiro</h3><p>Com mais de um contrato, compare as taxas. O mesmo valor extra costuma render mais onde o juro é maior.</p></li>
+      </ul>
     </div>
   </section>
 
   <section class="section" id="dados" aria-labelledby="dados-titulo">
     <div class="wrap">
       <h2 id="dados-titulo" class="reveal">Seus dados ficam com você</h2>
+      <p class="lead reveal">Falar de dívida exige confiança. Por isso, a Novera nasce com três regras simples.</p>
       <div class="trust">
         <div class="reveal">
           <h3>Sem senha de banco</h3>
-          <p>Para acompanhar um contrato bastam valor, taxa e prazo.</p>
+          <p>Para acompanhar um contrato bastam valor, taxa, prazo e sistema. Se alguém pedir sua senha em nome da Novera, não passe.</p>
         </div>
         <div class="reveal">
           <h3>Você escolhe o que guardar</h3>
-          <p>Pedimos só o necessário. Você pode apagar tudo quando quiser, como a LGPD prevê.</p>
+          <p>Pedimos só o necessário para fazer a conta. A LGPD dá a você o direito de consultar, corrigir e pedir a exclusão dos seus dados.</p>
         </div>
         <div class="reveal">
           <h3>Não somos banco</h3>
-          <p>Não emprestamos dinheiro nem vendemos crédito. Ajudamos a acompanhar o que você já contratou.</p>
+          <p>Não emprestamos dinheiro, não vendemos crédito e não negociamos com o seu credor. Ajudamos a acompanhar o que você já contratou.</p>
         </div>
       </div>
     </div>
@@ -239,8 +345,11 @@
       <h2 id="perg-titulo" class="reveal">Perguntas frequentes</h2>
       <div class="qa reveal">
         <details><summary>A Novera já está disponível?</summary><p>Ainda não. Estamos construindo o produto. Entrar na lista de acesso antecipado não garante uma data.</p></details>
+        <details><summary>O que preciso ter em mãos para cadastrar um contrato?</summary><p>Valor financiado, taxa de juros, prazo total, sistema de amortização e quantas parcelas já foram pagas. Essas informações ficam no contrato, no carnê ou no extrato do financiamento.</p></details>
         <details><summary>A Novera pede a senha do meu banco?</summary><p>Não. Você informa os dados do contrato: valor, taxa, prazo e sistema de amortização.</p></details>
         <details><summary>Os números batem com o boleto?</summary><p>Podem não bater. Seguros, tarifas e correções como a TR não entram na estimativa. O número oficial é o da instituição credora.</p></details>
+        <details><summary>Funciona com contratos de bancos diferentes?</summary><p>Sim. Como você informa os dados, não importa qual instituição fez o contrato. Todos aparecem juntos, cada um com sua taxa e seu prazo.</p></details>
+        <details><summary>Quanto vai custar?</summary><p>O preço ainda não foi definido. Entrar na lista não gera cobrança nem obriga você a contratar.</p></details>
         <details><summary>Vale sempre antecipar?</summary><p>Não necessariamente. Depende da taxa do contrato e da sua reserva. A Novera mostra o efeito no contrato, mas não dá consultoria financeira.</p></details>
       </div>
     </div>
@@ -253,7 +362,7 @@
       </figure>
       <div class="final-copy">
         <h2 id="final-titulo" class="reveal">Entre antes do lançamento.</h2>
-        <p class="reveal">Estamos construindo a Novera. Quem entra na lista ajuda a decidir o que sai primeiro.</p>
+        <p class="reveal">Estamos construindo a Novera. Quem entra na lista é avisado primeiro e ajuda a decidir o que sai antes: imóvel, veículo ou empréstimo. Enquanto isso, você já pode testar a demonstração com dados fictícios.</p>
         <div class="hero-actions reveal">
           <a class="btn btn-lime" href="lp/index.html">Quero acesso antecipado</a>
           <a class="btn-text" href="demo/index.html">Testar a demonstração</a>
@@ -268,27 +377,35 @@
     <div class="foot-top">
       <div class="foot-brand">
         <div class="foot-brand-row"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>Novera</div>
-        <p>Controle de financiamentos de imóvel, veículo e empréstimo. Veja saldo, juros e o efeito de cada antecipação numa tela só.</p>
+        <p>Software para acompanhar financiamentos de imóvel, veículo e empréstimo. Mostra quanto você ainda deve, quanto é juro e o que muda se pagar antes.</p>
         <a class="btn btn-lime btn-sm" href="lp/index.html">Quero acesso antecipado</a>
       </div>
       <div class="foot-cols">
         <nav aria-label="Produto">
           <h3>Produto</h3>
           <ul>
-          <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#recursos">Recursos</a></li>
-          <li><a href="#sistemas">SAC e Price</a></li>
-          <li><a href="demo/index.html">Demonstração</a></li>
+            <li><a href="#o-que-e">O que é a Novera</a></li>
+            <li><a href="#painel">Painel do contrato</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#tipos">Tipos de contrato</a></li>
+            <li><a href="demo/index.html">Demonstração</a></li>
           </ul>
         </nav>
-        <nav aria-label="Acesso">
-          <h3>Acesso</h3>
+        <nav aria-label="Entender">
+          <h3>Entender</h3>
           <ul>
-          <li><a href="lp/index.html">Lista antecipada</a></li>
-          <li><a href="lp/index.html#faq">Perguntas frequentes</a></li>
-          <li><a href="#dados">Seus dados</a></li>
+            <li><a href="#evolucao">Juros em cada parcela</a></li>
+            <li><a href="#sistemas">SAC ou Price</a></li>
+            <li><a href="#antecipar">Antes de antecipar</a></li>
+            <li><a href="#dados">Seus dados</a></li>
+            <li><a href="#perguntas">Perguntas frequentes</a></li>
           </ul>
         </nav>
+        <div class="foot-contact" id="contato">
+          <h3>Contato</h3>
+          <ul data-contato><li>O e-mail de atendimento da Novera será publicado aqui.</li></ul>
+          <p>Nunca pedimos senha de banco, código por mensagem ou pagamento para entrar na lista.</p>
+        </div>
       </div>
     </div>
     <div class="foot-band">
@@ -298,7 +415,13 @@
     <div class="foot-wordmark" data-word="NOVERA" role="img" aria-label="Novera">
       <div class="wm-word"><div class="wm-row"></div></div>
     </div>
-    <p class="foot-legal">© <span data-year>2026</span> Novera. Não somos banco: ajudamos a acompanhar contratos que você já tem.</p>
+    <div class="foot-legal">
+      <div>
+        <p>A Novera não é banco, não concede crédito e não dá consultoria financeira. Os cálculos são estimativas e não incluem seguros, tarifas nem correção por TR. O valor oficial é o da instituição credora.</p>
+        <p>© <span data-year>2026</span> Novera.</p>
+      </div>
+      <a href="#conteudo">Voltar ao topo</a>
+    </div>
   </div>
 </footer>
 
@@ -306,6 +429,9 @@
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/finance.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/contato.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/cards.js"></script>
 <script src="assets/footer.js"></script>
 </body>
 </html>
