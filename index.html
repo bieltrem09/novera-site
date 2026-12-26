@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/img/pessoa-celular.webp" as="image">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/footer.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -174,17 +175,42 @@
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a class="brand" href="index.html">
-      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#c6f432"/><path fill="#0a0a0a" d="M7 8h3.6v14H7zM13.2 11.5h3.6V22h-3.6zM19.4 15H23v7h-3.6z"/></svg>
-      Novera
-    </a>
-    <p>Controle de financiamentos. Os valores desta página são exemplos. As fotos são ilustrativas.</p>
-    <nav aria-label="Rodapé">
-      <a href="demo/index.html">Demonstração</a>
-      <a href="lp/index.html">Acesso antecipado</a>
-    </nav>
+<footer class="site-foot" aria-label="Rodapé">
+  <div class="foot-wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="foot-brand-row"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>Novera</div>
+        <p>Controle de financiamentos de imóvel, veículo e empréstimo. Veja saldo, juros e o efeito de cada antecipação numa tela só.</p>
+        <a class="btn btn-lime btn-sm" href="lp/index.html">Quero acesso antecipado</a>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Produto">
+          <h3>Produto</h3>
+          <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#sistemas">SAC e Price</a></li>
+          <li><a href="demo/index.html">Demonstração</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Acesso">
+          <h3>Acesso</h3>
+          <ul>
+          <li><a href="lp/index.html">Lista antecipada</a></li>
+          <li><a href="lp/index.html#faq">Perguntas frequentes</a></li>
+          <li><a href="#dados">Seus dados</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-band">
+      <p class="foot-status"><span class="foot-dot" aria-hidden="true"><span class="foot-halo"></span></span><span class="foot-status-text">Em desenvolvimento. Os números são exemplos.</span></p>
+      <p class="foot-clock"><span>Brasília</span><span class="foot-clock-time"><span data-clock>--:--</span></span></p>
+    </div>
+    <div class="foot-wordmark" data-word="NOVERA" role="img" aria-label="Novera">
+      <div class="wm-word"><div class="wm-row"></div></div>
+    </div>
+    <p class="foot-legal">© <span data-year>2026</span> Novera. Não somos banco: ajudamos a acompanhar contratos que você já tem.</p>
   </div>
 </footer>
 
@@ -192,5 +218,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/finance.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/footer.js"></script>
 </body>
 </html>
