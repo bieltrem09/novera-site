@@ -1,0 +1,107 @@
+/* Landing page Novera. Base em ../assets/novera.css */
+[hidden] { display: none !important; }
+.on-ink { background: var(--ink); color: var(--white); }
+.on-ink .lead { color: var(--on-ink-2); }
+section[id], main { scroll-margin-top: 76px; }
+
+.top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; }
+
+.quiet { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-weight: 500; text-underline-offset: 4px; }
+.quiet:hover { color: var(--cobalt); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 56px; align-items: center; padding-block: 56px 72px; }
+.hero h1 { font-size: clamp(2.2rem, 3.7vw, 3.6rem); letter-spacing: -0.035em; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 28px 0 0; }
+
+.calc { border-radius: var(--r-l); padding: 28px; }
+.calc-title { font-size: 1.4rem; letter-spacing: -0.01em; margin-bottom: 18px; }
+.calc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .field { margin-bottom: 12px; min-width: 0; align-content: start; }
+.calc .field label { font-weight: 500; font-size: .9rem; color: var(--on-ink-2); }
+.calc .field input { color: var(--ink); font-variant-numeric: tabular-nums; }
+.calc input[type="range"] { accent-color: var(--mint); margin: 0; display: block; }
+.calc-error { color: #ffb4ab; font-size: .95rem; margin: 8px 0 0; }
+.calc-error:empty { display: none; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 18px; }
+.results dt { color: var(--on-ink-2); font-size: .9rem; line-height: 1.4; }
+.results dd { margin: 4px 0 0; font: 700 clamp(1.35rem, 2.6vw, 1.85rem)/1.15 var(--display); color: var(--mint); overflow-wrap: break-word; }
+.calc .ruler i.saved { opacity: .65; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 14px; font-size: .85rem; color: var(--on-ink-2); }
+.legend i { display: inline-block; width: 8px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; }
+.k-left { background: #d9d9d9; }
+.k-saved { box-shadow: inset 0 0 0 1px var(--on-ink-2); }
+.note { font-size: .85rem; line-height: 1.5; color: var(--on-ink-2); margin: 0; }
+
+/* Problema */
+.problem { padding-block: 96px; }
+.problem h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); max-width: 14em; }
+.split { display: flex; gap: 4px; height: 72px; margin: 44px 0 14px; }
+.split span { border-radius: 6px; }
+.split-juros { flex: 2392.24; background: #d9d9d9; }
+.split-amort { flex: 145.43; background: var(--mint); }
+.split-key { display: flex; justify-content: space-between; gap: 16px; margin: 0; }
+.split-key dt { color: var(--on-ink-2); font-size: .95rem; }
+.split-key dd { margin: 0; font: 700 clamp(1.3rem, 3vw, 2rem)/1.2 var(--display); }
+.split-key div:last-child { text-align: right; }
+.split-key div:last-child dd { color: var(--mint); }
+.problem-end { max-width: 34em; margin: 48px 0 0; font-size: 1.2rem; }
+
+/* Passos */
+.section { padding-block: 88px; }
+.steps { list-style: none; counter-reset: passo; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.steps li { counter-increment: passo; border-top: 3px solid var(--ink); padding-top: 18px; }
+.steps li::before { content: counter(passo); display: block; font: 800 4rem/1 var(--display); color: var(--cobalt); margin-bottom: 16px; }
+.steps p { color: var(--ink-2); margin: 0; }
+
+/* O que você recebe */
+.get { background: var(--white); padding-block: 88px; }
+.get-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.answers { margin: 0; border-top: 1px solid var(--line); }
+.answers div { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.answers dt { font: 700 clamp(1.35rem, 2.6vw, 1.9rem)/1.15 var(--display); letter-spacing: -0.01em; }
+.answers dd { margin: 8px 0 0; color: var(--ink-2); }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; align-items: start; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 12px 0; font-weight: 600; font-size: 1.1rem; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font: 400 1.8rem/1 var(--body); color: var(--cobalt); flex: none; }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { color: var(--ink-2); max-width: 36em; }
+
+/* Inscrição */
+.signup { padding-block: 88px; }
+.signup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.signup-box { background: var(--white); color: var(--ink); border-radius: var(--r-l); padding: 32px; }
+.signup-box :focus-visible { outline-color: var(--cobalt); }
+.signup-box .error:empty { display: none; }
+.signup-box .btn { width: 100%; }
+.signup-box .btn:disabled { opacity: .6; cursor: default; }
+.field .check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-weight: 400; font-size: .92rem; line-height: 1.5; cursor: pointer; }
+.field .check input { width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: var(--cobalt); }
+.done h3 { font-size: 1.6rem; }
+.done p { margin: 0; color: var(--ink-2); }
+
+.foot { padding-block: 24px; font-size: .95rem; color: var(--ink-2); }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+
+@media (max-width: 900px) {
+  .hero, .get-grid, .faq, .signup-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero { padding-block: 32px 56px; gap: 24px; }
+  .hero-actions { margin-top: 8px; }
+  .hero-actions .btn { display: none; } /* o cabeçalho fixo já mostra o botão */
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .problem, .section, .get, .signup { padding-block: 64px; }
+}
+@media (max-width: 480px) {
+  .top .brand { font-size: 1.25rem; gap: 8px; }
+  .top .btn-sm { padding: 0 14px; font-size: .875rem; }
+  .calc { padding: 22px 18px; margin-inline: -6px; }
+  .calc .field label { font-size: .85rem; }
+  .signup-box { padding: 22px 18px; }
+  .results { grid-template-columns: minmax(0, 1fr); }
+}
+.signup-box input, .signup-box select { scroll-margin-top: 110px; }

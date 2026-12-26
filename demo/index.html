@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração · Novera</title>
+<meta name="description" content="Demonstração interativa da Novera com dados fictícios: saldo devedor, parcelas e simulação de amortização.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/novera.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>Novera</a>
+    <p class="flag">Demonstração com dados fictícios</p>
+    <nav aria-label="Principal">
+      <a class="back" href="../index.html">Voltar ao site</a>
+      <a class="btn btn-primary btn-sm" href="../lp/index.html">Quero usar a Novera</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap">
+  <noscript><p class="card">Esta demonstração precisa de JavaScript para funcionar.</p></noscript>
+
+  <div class="page-head">
+    <h1>Seus financiamentos</h1>
+    <div class="head-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-restore">Restaurar exemplo</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-add">Adicionar contrato</button>
+    </div>
+  </div>
+
+  <section class="overview" aria-labelledby="ov-h">
+    <h2 id="ov-h" class="sr-only">Visão geral</h2>
+    <div class="totals on-ink">
+      <p class="k">Saldo devedor total</p>
+      <p class="big num" id="ov-saldo"></p>
+      <dl>
+        <div><dt>Juros ainda a pagar</dt><dd class="num" id="ov-juros"></dd></div>
+        <div><dt>Do valor financiado, já quitado</dt><dd class="num" id="ov-pct"></dd></div>
+      </dl>
+      <progress id="ov-prog" max="100" value="0" aria-label="Percentual do valor financiado já quitado"></progress>
+    </div>
+    <div class="card next">
+      <h3>Próximas parcelas</h3>
+      <ul id="ov-next"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="ct-h">
+    <h2 id="ct-h" class="h-sec">Contratos</h2>
+    <div class="contracts" id="contracts"></div>
+    <p class="card empty" id="empty" hidden>Nenhum contrato por aqui. Adicione um contrato ou restaure o exemplo.</p>
+  </section>
+
+  <div id="detail">
+    <section class="card contract" aria-labelledby="d-h">
+      <div class="d-head">
+        <div><h2 id="d-h"></h2><p class="muted" id="d-sub"></p></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-remove">Remover contrato</button>
+      </div>
+      <dl class="stats" id="d-stats"></dl>
+    </section>
+
+    <section class="sim on-ink" aria-labelledby="s-h">
+      <div class="sim-controls">
+        <h2 id="s-h">Simule a amortização</h2>
+        <p>Quanto você pagaria a mais, todo mês, além da parcela? O valor extra reduz o prazo.</p>
+        <div class="extra">
+          <label for="ex-num">Valor extra por mês (R$)</label>
+          <input id="ex-num" type="number" inputmode="numeric" min="0" step="50" class="num">
+          <input id="ex-range" type="range" min="0" step="50" aria-label="Valor extra por mês, controle deslizante">
+        </div>
+        <dl class="gain">
+          <div><dt>Juros que você deixa de pagar</dt><dd class="num" id="s-juros"></dd></div>
+          <div><dt>Prazo reduzido em</dt><dd class="num" id="s-meses"></dd></div>
+        </dl>
+        <p class="note" id="s-note"></p>
+        <p class="sr-only" role="status" id="s-live"></p>
+      </div>
+      <div class="sim-ruler">
+        <h3>Uma marca por parcela</h3>
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+        <ul class="key">
+          <li><span class="sw sw-paid"></span>Paga</li>
+          <li><span class="sw sw-open"></span>Em aberto</li>
+          <li><span class="sw sw-saved"></span>Eliminada pela amortização</li>
+        </ul>
+        <p id="ruler-text"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="c-h">
+      <h2 id="c-h">Saldo devedor daqui para frente</h2>
+      <ul class="key legend">
+        <li><span class="ln ln-base"></span>Sem amortização extra</li>
+        <li id="leg-extra"><span class="ln ln-extra"></span>Com amortização extra</li>
+      </ul>
+      <div class="chart" id="chart">
+        <div id="plot" tabindex="0" role="img"></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="muted small">Passe o cursor ou o dedo sobre o gráfico, ou foque nele e use as setas do teclado.</p>
+      <details>
+        <summary>Ver os dados do gráfico em tabela</summary>
+        <div id="chart-table"></div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="t-h">
+      <h2 id="t-h">Parcelas</h2>
+      <p class="muted small">Cronograma do contrato, sem a amortização simulada. As parcelas são marcadas como pagas em ordem.</p>
+      <table class="parc">
+        <caption class="sr-only" id="t-cap"></caption>
+        <thead><tr><th scope="col">Nº</th><th scope="col">Vencimento</th><th scope="col">Parcela</th><th scope="col">Juros</th><th scope="col">Amortização</th><th scope="col">Saldo depois</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+        <tbody id="t-body"></tbody>
+      </table>
+      <div class="pager">
+        <button type="button" class="btn btn-ghost btn-sm" id="pg-prev">Anteriores</button>
+        <p class="num" id="pg-info" aria-live="polite"></p>
+        <button type="button" class="btn btn-ghost btn-sm" id="pg-next">Próximas</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="closing">
+    <p>Gostou de ver o contrato por inteiro? Leve a Novera para os seus financiamentos.</p>
+    <a class="btn btn-primary" href="../lp/index.html">Quero usar a Novera</a>
+  </section>
+</main>
+
+<div class="toast on-ink" id="toast" hidden>
+  <p id="toast-msg" role="status"></p>
+  <button type="button" class="btn btn-light btn-sm" id="toast-undo">Desfazer</button>
+  <button type="button" class="t-close" id="toast-close">Fechar</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form id="form" novalidate>
+    <h2 id="dlg-h">Adicionar contrato</h2>
+    <p class="muted small">Os dados ficam salvos apenas neste navegador.</p>
+    <div class="form-grid">
+      <div class="field full"><label for="f-nome">Nome do contrato</label><input id="f-nome" name="nome" maxlength="60" autocomplete="off"><span class="error" id="e-nome"></span></div>
+      <div class="field"><label for="f-tipo">Tipo</label><select id="f-tipo" name="tipo"><option>Imóvel</option><option>Veículo</option><option>Empréstimo</option></select></div>
+      <div class="field"><label for="f-sistema">Sistema de amortização</label><select id="f-sistema" name="sistema"><option value="price">Price (parcela fixa)</option><option value="sac">SAC (parcela decrescente)</option></select></div>
+      <div class="field"><label for="f-valor">Valor financiado (R$)</label><input id="f-valor" name="valor" inputmode="decimal" autocomplete="off"><span class="error" id="e-valor"></span></div>
+      <div class="field"><label for="f-taxa">Juros ao ano (%)</label><input id="f-taxa" name="taxa" inputmode="decimal" autocomplete="off"><span class="error" id="e-taxa"></span></div>
+      <div class="field"><label for="f-prazo">Prazo total (meses)</label><input id="f-prazo" name="prazo" inputmode="numeric" autocomplete="off"><span class="error" id="e-prazo"></span></div>
+      <div class="field"><label for="f-pagas">Parcelas já pagas</label><input id="f-pagas" name="pagas" inputmode="numeric" value="0" autocomplete="off"><span class="error" id="e-pagas"></span></div>
+      <div class="field full"><label for="f-venc">Próximo vencimento</label><input id="f-venc" name="venc" type="date"><span class="error" id="e-venc"></span></div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-ghost" id="f-cancel">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Salvar contrato</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../assets/finance.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="demo.js"></script>
+<script src="../assets/motion.js"></script>
+</body>
+</html>

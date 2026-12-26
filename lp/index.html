@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novera — controle de financiamentos | Acesso antecipado</title>
+<meta name="description" content="Simule quantos meses dá para tirar do seu financiamento e peça acesso antecipado à Novera, software de controle de parcelas, saldo devedor, juros e amortização.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/novera.css">
+<link rel="stylesheet" href="lp.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#conteudo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#c6f432"/><path fill="#0a0a0a" d="M6 7h3.4v14H6zM12.3 11h3.4v10h-3.4zM18.6 15H22v6h-3.4z"/></svg>
+      Novera
+    </a>
+    <a class="btn btn-primary btn-sm" href="#acesso">Quero acesso antecipado</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <section class="hero wrap" aria-labelledby="t-hero">
+    <div class="hero-copy">
+      <h1 id="t-hero">Veja quantos meses dá para tirar do seu financiamento</h1>
+      <p class="lead">A Novera é um software para controlar parcelas, saldo devedor, juros e amortização antecipada. Ainda está em desenvolvimento e você pode entrar na lista de acesso antecipado.</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="#acesso">Quero acesso antecipado</a>
+        <a class="quiet" href="../demo/index.html">Ver a demonstração</a>
+      </p>
+    </div>
+
+    <div class="calc on-ink" id="calc">
+      <h2 class="calc-title">Faça a conta com o seu contrato</h2>
+      <noscript><p>Ative o JavaScript para usar a calculadora.</p></noscript>
+      <form id="calc-form" novalidate autocomplete="off">
+        <div class="calc-fields">
+          <div class="field">
+            <label for="c-saldo">Saldo devedor (R$)</label>
+            <input id="c-saldo" name="saldo" type="text" inputmode="decimal" value="200.000" aria-describedby="c-erro">
+          </div>
+          <div class="field">
+            <label for="c-juros">Juros ao ano (%)</label>
+            <input id="c-juros" name="juros" type="text" inputmode="decimal" value="10,5" aria-describedby="c-erro">
+          </div>
+          <div class="field">
+            <label for="c-meses">Meses restantes</label>
+            <input id="c-meses" name="meses" type="text" inputmode="numeric" value="240" aria-describedby="c-erro">
+          </div>
+          <div class="field">
+            <label for="c-extra">Extra por mês (R$)</label>
+            <input id="c-extra" name="extra" type="text" inputmode="decimal" value="300" aria-describedby="c-erro">
+          </div>
+        </div>
+        <label class="sr-only" for="c-range">Ajustar o extra por mês</label>
+        <input id="c-range" type="range" min="0" max="3000" step="50" value="300">
+      </form>
+
+      <p class="calc-error" id="c-erro" role="alert"></p>
+
+      <div id="c-result">
+        <dl class="results">
+          <div><dt>A menos no prazo</dt><dd class="num" id="r-meses">6 anos e 2 meses</dd></div>
+          <div><dt>Juros que você deixa de pagar</dt><dd class="num" id="r-juros">R$ 93.875</dd></div>
+        </dl>
+        <div class="ruler" id="c-ruler" aria-hidden="true"></div>
+        <p class="legend" aria-hidden="true"><span><i class="k-left"></i> parcela que continua</span><span><i class="k-saved"></i> parcela que some</span></p>
+        <p class="sr-only" id="c-live" aria-live="polite"></p>
+      </div>
+      <p class="note">Estimativa pela tabela Price, com o extra reduzindo o prazo. Não considera taxas, seguros, TR ou outros indexadores. Confira os valores com a instituição credora.</p>
+    </div>
+  </section>
+
+  <section class="problem on-ink" aria-labelledby="t-problema">
+    <div class="wrap">
+      <h2 id="t-problema">Você paga R$ 2.538 e a dívida cai R$ 145</h2>
+      <p class="lead">Essa é a primeira parcela de um exemplo comum: R$ 300.000 em 360 meses, a 10% ao ano, na tabela Price. Quase tudo vai para os juros.</p>
+      <div class="split" role="img" aria-label="Primeira parcela de R$ 2.537,67: R$ 2.392,24 de juros e R$ 145,43 de amortização.">
+        <span class="split-juros"></span><span class="split-amort"></span>
+      </div>
+      <dl class="split-key">
+        <div><dt>Juros</dt><dd class="num">R$ 2.392,24</dd></div>
+        <div><dt>Abate da dívida</dt><dd class="num">R$ 145,43</dd></div>
+      </dl>
+      <p class="problem-end">O boleto mostra quanto pagar. Para decidir se vale adiantar dinheiro, você precisa saber quanto ainda deve, quanto é juro e o que muda quando paga a mais.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="t-como">
+    <h2 id="t-como">Como funciona, em três passos</h2>
+    <ol class="steps">
+      <li><h3>Cadastre o contrato</h3><p>Informe o que está no seu contrato: valor, taxa de juros, prazo e o sistema de amortização (Price ou SAC).</p></li>
+      <li><h3>Acompanhe cada parcela</h3><p>Veja o que já foi pago, o que falta e como cada parcela se divide entre juros e amortização.</p></li>
+      <li><h3>Simule antes de antecipar</h3><p>Teste um valor extra e compare o prazo e os juros com e sem ele. A decisão continua sua.</p></li>
+    </ol>
+  </section>
+
+  <section class="get" aria-labelledby="t-recebe">
+    <div class="wrap get-grid">
+      <div>
+        <h2 id="t-recebe">As respostas que você passa a ter à mão</h2>
+        <p class="lead">Para financiamento de imóvel, de veículo e empréstimos.</p>
+      </div>
+      <dl class="answers">
+        <div><dt>Quanto ainda devo?</dt><dd>O saldo devedor estimado, parcela a parcela.</dd></div>
+        <div><dt>Quanto falta?</dt><dd>As parcelas pagas e as que ainda vão vencer.</dd></div>
+        <div><dt>Quanto disso é juro?</dt><dd>A divisão de cada parcela e o total de juros do contrato.</dd></div>
+        <div><dt>E se eu pagar a mais?</dt><dd>Os meses a menos e os juros que deixam de ser cobrados com a amortização antecipada.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap faq" aria-labelledby="t-faq">
+    <h2 id="t-faq">Perguntas frequentes</h2>
+    <div>
+      <details><summary>A Novera já está disponível?</summary><p>Ainda não. Estamos construindo o produto. A lista de acesso antecipado serve para avisar quem quiser testar primeiro, e não garante uma data.</p></details>
+      <details><summary>Quanto vai custar?</summary><p>O preço ainda não foi definido. Entrar na lista não gera cobrança nem obriga você a contratar.</p></details>
+      <details><summary>A Novera se conecta ao meu banco?</summary><p>Não contamos com isso. A ideia é trabalhar com os dados do contrato que você mesmo informa. Não peça nem envie senha de banco a ninguém.</p></details>
+      <details><summary>Os valores vão bater com os do meu boleto?</summary><p>Podem não bater. Contratos costumam ter seguros, tarifas e correção por TR ou outros indexadores. O cálculo é uma estimativa, e o número oficial é o da instituição credora.</p></details>
+      <details><summary>Vale sempre a pena amortizar?</summary><p>Nem sempre. Depende da taxa do seu contrato, da sua reserva de emergência e do que o dinheiro renderia em outro lugar. A Novera mostra o efeito no contrato; não é consultoria financeira.</p></details>
+      <details><summary>A Novera empresta dinheiro ou renegocia dívidas?</summary><p>Não. É um software de controle. Não concede crédito, não faz portabilidade e não negocia com o seu credor.</p></details>
+    </div>
+  </section>
+
+  <section class="signup on-ink" id="acesso" aria-labelledby="t-acesso">
+    <div class="wrap signup-grid">
+      <div>
+        <h2 id="t-acesso">Entre na lista de acesso antecipado</h2>
+        <p class="lead">São três informações. Usamos o tipo de financiamento para saber o que construir primeiro.</p>
+      </div>
+
+      <div class="signup-box">
+        <noscript><p>Ative o JavaScript para enviar o formulário.</p></noscript>
+        <form id="lead-form" method="post" action="#acesso" novalidate>
+          <div class="field">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
+            <span class="error" id="e-nome"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+            <span class="error" id="e-email"></span>
+          </div>
+          <div class="field">
+            <label for="f-tipo">Tipo de financiamento</label>
+            <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
+              <option value="">Escolha uma opção</option>
+              <option value="imovel">Imóvel</option>
+              <option value="veiculo">Veículo</option>
+              <option value="emprestimo">Empréstimo</option>
+              <option value="outro">Outro</option>
+            </select>
+            <span class="error" id="e-tipo"></span>
+          </div>
+          <div class="field">
+            <label class="check" for="f-consent">
+              <input id="f-consent" name="consentimento" type="checkbox" required aria-describedby="e-consent">
+              <span>Autorizo a Novera a usar meu nome, e-mail e tipo de financiamento para entrar em contato sobre o acesso antecipado. Posso retirar essa autorização quando quiser (LGPD).</span>
+            </label>
+            <span class="error" id="e-consent"></span>
+          </div>
+          <p class="error form-error" id="f-falha" role="alert"></p>
+          <button class="btn btn-primary" type="submit" id="f-submit" disabled>Quero acesso antecipado</button>
+        </form>
+        <div class="done" id="f-done" tabindex="-1" hidden>
+          <h3 id="f-done-title"></h3>
+          <p id="f-done-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>Novera, um produto em desenvolvimento.</span>
+    <a class="quiet" href="../demo/index.html">Ver a demonstração</a>
+  </div>
+</footer>
+
+<script src="../assets/finance.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="lp.js"></script>
+<script src="../assets/motion.js"></script>
+</body>
+</html>
