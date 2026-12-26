@@ -13,7 +13,7 @@
   overflow: hidden;
 }
 .foot-wrap {
-  width: min(100% - var(--pad, 24px) * 2, 1180px);
+  width: min(100% - var(--pad, 24px) * 2, 1360px);
   margin-inline: auto;
   padding-top: clamp(56px, 8vw, 96px);
 }

@@ -55,6 +55,10 @@ const FORM_ENDPOINT = '';
     }, 600);
   }
 
+  // Valor vindo do cartão do site principal: ?saldo=200.000
+  var vindo = parse(new URLSearchParams(location.search).get('saldo') || '');
+  if (vindo >= rules.saldo.min && vindo <= rules.saldo.max) fields.saldo.value = vindo.toLocaleString('pt-BR');
+
   calc.addEventListener('input', function (ev) {
     if (ev.target === range) fields.extra.value = Number(range.value).toLocaleString('pt-BR');
     else if (ev.target === fields.extra) range.value = parse(fields.extra.value) || 0;

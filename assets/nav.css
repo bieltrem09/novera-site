@@ -3,15 +3,14 @@
 .nv {
   --nv-ink: #0a0a0a; --nv-muted: #66665f; --nv-line: #e3e2dc; --nv-bg: #f6f5f1;
   --nv-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  position: sticky; top: 0; z-index: 40;
-  background: rgb(246 245 241 / 0.94); color: var(--nv-ink);
-  border-bottom: 1px solid transparent;
-  font: 400 1rem/1.5 'Instrument', system-ui, sans-serif;
-  transition: border-color .2s ease;
+  position: sticky; top: 12px; z-index: 40; margin: 12px 0; pointer-events: none;
+  color: var(--nv-ink); font: 400 1rem/1.5 'Instrument', system-ui, sans-serif;
 }
-.nv.is-scrolled, .nv.is-open { border-bottom-color: var(--nv-line); }
-.nv.is-open { background: var(--nv-bg); }
-.nv-in { width: min(100% - clamp(20px, 4vw, 40px) * 2, 1180px); margin-inline: auto; height: 72px; display: flex; align-items: center; gap: 12px; }
+/* Barra flutuante em forma de pílula. No site principal ela fica sobre a foto do topo. */
+.nv-in { pointer-events: auto; position: relative; width: min(100% - clamp(12px, 2.4vw, 32px) * 2, 1360px); margin-inline: auto; height: 68px; padding: 0 12px 0 20px; display: flex; align-items: center; gap: 12px; border-radius: 999px; background: rgb(255 255 255 / .86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: background-color .2s ease, box-shadow .2s ease; }
+.nv.is-scrolled .nv-in { background: rgb(255 255 255 / .95); box-shadow: 0 10px 30px -18px rgb(10 10 10 / .35); }
+.nv.is-open .nv-in { background: #fff; }
+.over .nv { margin-bottom: -80px; }
 .nv a { color: inherit; text-decoration: none; }
 .nv :focus-visible { outline: 2px solid var(--nv-ink); outline-offset: 2px; }
 .nv-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.02em; }
@@ -74,14 +73,15 @@
   .nv-toggle { display: grid; align-content: center; }
   .nv:not(.is-ready) .nv-toggle { display: none; }
   .nv-menu {
-    position: absolute; top: 100%; left: 0; right: 0; margin: 0; height: calc(100dvh - 73px); overflow-y: auto; overscroll-behavior: contain;
-    display: block; padding: 8px clamp(20px, 4vw, 40px) 40px; background: var(--nv-bg);
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; max-height: calc(100dvh - 104px); overflow-y: auto; overscroll-behavior: contain;
+    display: block; padding: 8px 20px 12px; border-radius: 24px; background: #fff; box-shadow: 0 24px 48px -24px rgb(10 10 10 / .4);
     opacity: 0; visibility: hidden; transform: translateY(-8px);
     transition: opacity .16s var(--nv-ease), transform .16s var(--nv-ease), visibility 0s .16s;
   }
   .nv.is-open .nv-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .24s var(--nv-ease), transform .24s var(--nv-ease), visibility 0s; }
   .nv-list { display: block; }
   .nv-item { border-bottom: 1px solid var(--nv-line); }
+  .nv-item:last-child { border-bottom: 0; }
   .nv-link { width: 100%; justify-content: space-between; min-height: 60px; padding: 0; border-radius: 0; font-size: 1.2rem; font-weight: 600; background: none !important; }
   .nv-link svg { width: 16px; height: 16px; }
   .nv-panel { display: none; padding-bottom: 16px; }

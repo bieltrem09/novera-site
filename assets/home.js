@@ -4,36 +4,6 @@
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Régua de parcelas: 36 traços, cada um vale 10 parcelas (360 no total)
-  var ruler = document.getElementById('ruler');
-  var total = 36;
-  var frag = document.createDocumentFragment();
-  for (var i = 0; i < total; i++) frag.appendChild(document.createElement('i'));
-  ruler.appendChild(frag);
-  var tracos = ruler.children;
-
-  // Estados do passo a passo: traços pagos (pretos) e eliminados pela antecipação (verdes)
-  var estados = [
-    { paid: 4, gone: 0, texto: 'Cada traço são 10 parcelas. Os pretos já foram pagos.' },
-    { paid: 4, gone: 0, texto: '38 de 360 parcelas pagas. Saldo devedor de R$ 286.222,22.' },
-    { paid: 4, gone: 8, juros: 'R$ 289.062', prazo: '241 parcelas', texto: 'Com R$ 300 a mais por mês, 81 parcelas do fim deixam de existir.' }
-  ];
-  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
-  var legenda = document.getElementById('ruler-note');
-
-  function aplicar(idx) {
-    var e = estados[idx];
-    for (var k = 0; k < total; k++) {
-      tracos[k].classList.toggle('paid', k < e.paid);
-      tracos[k].classList.toggle('gone', k >= total - e.gone);
-    }
-    steps.forEach(function (s, j) { s.classList.toggle('is-on', j === idx); });
-    if (legenda) legenda.textContent = e.texto;
-    document.getElementById('ruler-juros').textContent = e.juros || 'R$ 386.216';
-    document.getElementById('ruler-prazo').textContent = e.prazo || '322 parcelas';
-  }
-  aplicar(0);
-
   // Movimento só quando permitido e com GSAP carregado
   if (!reduce && window.gsap && window.ScrollTrigger) {
     var gsap = window.gsap;
@@ -54,17 +24,26 @@
       }
     });
 
-    // Passo a passo: a régua muda quando cada passo chega ao centro da tela
-    if (window.ScrollTrigger) {
-      steps.forEach(function (s, i) {
-        ScrollTrigger.create({
-          trigger: s, start: 'top 55%', end: 'bottom 55%',
-          onEnter: function () { aplicar(i); },
-          onEnterBack: function () { aplicar(i); }
-        });
-      });
-    }
+    // Palavras grandes: uma acende por vez enquanto a seção passa
+    var palavras = gsap.utils.toArray('.word');
+    var bloco = document.querySelector('.big');
+    bloco.classList.add('is-seq');
+    window.ScrollTrigger.create({
+      trigger: bloco, start: 'top 80%', end: 'bottom 35%',
+      onUpdate: function (st) {
+        var ativa = Math.min(palavras.length - 1, Math.floor(st.progress * palavras.length));
+        palavras.forEach(function (p, i) { p.classList.toggle('is-on', i === ativa); });
+      }
+    });
+    palavras[0].classList.add('is-on');
   }
+
+  // Cartão do topo: separa os milhares enquanto a pessoa digita
+  var saldo = document.getElementById('h-saldo');
+  saldo.addEventListener('input', function () {
+    var d = saldo.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9);
+    saldo.value = d ? Number(d).toLocaleString('pt-BR') : '';
+  });
 
   // Tipos de contrato: abas com setas, Home e End
   var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
