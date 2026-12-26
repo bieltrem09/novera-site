@@ -4,7 +4,7 @@
 
 .site-foot {
   /* Bloco preto: as mesmas variáveis do site, invertidas só aqui dentro */
-  --bg: #0a0a0a; --ink: #f6f5f1; --muted: #a6a69d; --line: #2b2b28; --lime: #c6f432;
+  --bg: #0e0f0c; --ink: #f4f6f1; --muted: #a6a69d; --line: #2b2b28; --lime: #a9df63;
   position: relative;
   background: var(--bg);
   color: var(--ink);
@@ -29,8 +29,8 @@
   font-weight: 600; font-size: 1.08rem; letter-spacing: -0.02em;
 }
 .foot-brand-row svg { width: 28px; height: 28px; }
-.foot-brand p { margin: 16px 0 0; color: var(--muted, #66665f); max-width: 30em; }
-.foot-brand .btn { margin-top: 24px; color: #0a0a0a; }
+.foot-brand p { margin: 16px 0 0; color: var(--muted, #5a6054); max-width: 30em; }
+.foot-brand .btn { margin-top: 24px; color: #0e0f0c; }
 
 .foot-cols { display: grid; grid-template-columns: 1fr 1.15fr 1.35fr; gap: 32px; }
 .foot-cols h3 {
@@ -61,8 +61,8 @@
   gap: 12px 24px;
   margin: clamp(48px, 6vw, 72px) 0 0;
   padding: 16px 0;
-  border-top: 1px solid var(--line, #e3e2dc);
-  font-size: .9rem; color: var(--muted, #66665f);
+  border-top: 1px solid var(--line, #dfe3d9);
+  font-size: .9rem; color: var(--muted, #5a6054);
 }
 .foot-band p { margin: 0; }
 .foot-status { display: inline-flex; align-items: center; gap: 10px; }
@@ -73,7 +73,7 @@
 }
 .foot-halo {
   position: absolute; inset: 0; border-radius: 50%;
-  background: var(--lime, #c6f432);
+  background: var(--lime, #a9df63);
   opacity: 0; pointer-events: none;
 }
 .foot-status.is-lit .foot-halo { animation: foot-halo 2.4s cubic-bezier(.23, 1, .32, 1) .4s infinite; }
@@ -86,7 +86,7 @@
 
 .foot-clock { display: inline-flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
 .foot-clock-time { display: inline-block; overflow: hidden; vertical-align: bottom; }
-.foot-clock-time > span { display: inline-block; font-family: inherit; font-weight: 600; color: var(--ink, #0a0a0a); }
+.foot-clock-time > span { display: inline-block; font-family: inherit; font-weight: 600; color: var(--ink, #0e0f0c); }
 
 /* Palavra gigante */
 .foot-wordmark {
@@ -96,7 +96,7 @@
   font-size: clamp(72px, 15vw, 220px);
   line-height: .9;
   letter-spacing: -0.045em;
-  color: var(--ink, #0a0a0a);
+  color: var(--ink, #0e0f0c);
   white-space: nowrap;
   user-select: none;
   overflow: hidden;
@@ -110,13 +110,13 @@
   display: block;
   overflow: hidden;
   padding-bottom: .02em;
-  border-bottom: 1px solid var(--line, #e3e2dc);
+  border-bottom: 1px solid var(--line, #dfe3d9);
 }
 .wm-g { display: inline-block; will-change: transform; }
 .wm-glyph {
   display: inline-block;
-  color: var(--ink, #0a0a0a);
-  background-image: linear-gradient(105deg, var(--ink, #0a0a0a) 0%, var(--ink, #0a0a0a) 46%, var(--lime, #c6f432) 50%, var(--ink, #0a0a0a) 54%, var(--ink, #0a0a0a) 100%);
+  color: var(--ink, #0e0f0c);
+  background-image: linear-gradient(105deg, var(--ink, #0e0f0c) 0%, var(--ink, #0e0f0c) 46%, var(--lime, #a9df63) 50%, var(--ink, #0e0f0c) 54%, var(--ink, #0e0f0c) 100%);
   background-size: 250% 100%;
   background-position: 0% 0%;
   -webkit-background-clip: text;

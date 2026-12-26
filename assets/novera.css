@@ -2,22 +2,22 @@
 @font-face { font-family: 'Instrument'; src: url(fonts/instrument-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
 
 :root {
-  --ink: #0a0a0a;       /* texto e blocos escuros */
+  --ink: #0e0f0c;       /* texto e blocos escuros */
   --ink-2: #4d4d4d;     /* texto secundário */
-  --paper: #f4f4f1;     /* fundo */
+  --paper: #f4f6f1;     /* fundo */
   --white: #fff;
-  --line: #e4e4df;
-  --lime: #c6f432;      /* destaque: ação e economia */
-  --lime-2: #b4e21c;
-  --cobalt: #0a0a0a;    /* acento de texto e links */
+  --line: #dfe3d9;
+  --lime: #a9df63;      /* destaque: ação e economia */
+  --lime-2: #98d04f;
+  --cobalt: #0e0f0c;    /* acento de texto e links */
   --cobalt-dark: #1f1f1f;
-  --cobalt-soft: #f0fbc9;
+  --cobalt-soft: #eaf6da;
   --paid: #0c7a55;      /* pago / economia */
   --paid-soft: #dcf3ea;
   --due: #9a5b00;       /* a vencer (texto) */
   --due-soft: #fdf0d5;
   --on-ink-2: #9b9b9b;
-  --mint: #c6f432;      /* economia sobre fundo escuro */
+  --mint: #a9df63;      /* economia sobre fundo escuro */
 
   --display: 'Instrument', system-ui, sans-serif;
   --body: 'Instrument', system-ui, sans-serif;

@@ -20,7 +20,7 @@
 .cards-on .is-in li:nth-child(5) { transition-delay: .48s; }
 
 @media (hover: hover) and (pointer: fine) {
-  .panel:hover, .kind:hover { translate: 0 -4px; box-shadow: 0 16px 32px -20px rgb(10 10 10 / .25); }
+  .panel:hover, .kind:hover { translate: 0 -4px; box-shadow: 0 16px 32px -20px rgb(14 15 12 / .25); }
   .scene:hover img { scale: 1.03; }
 }
 @media (prefers-reduced-motion: reduce) {
