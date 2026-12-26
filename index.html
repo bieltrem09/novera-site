@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novera | Quanto ainda falta pagar no seu financiamento</title>
-<meta name="description" content="A Novera junta saldo, juros e parcelas de todos os seus financiamentos e mostra o que muda quando você antecipa.">
+<meta name="description" content="A Novera junta saldo, juros e parcelas de todos os seus contratos em uma tela e mostra o que muda quando você antecipa.">
 <link rel="icon" href="assets/logo.svg">
-<link rel="preload" href="assets/img/hero-card.webp" as="image">
+<link rel="preload" href="assets/img/pessoa-celular.webp" as="image">
 <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
@@ -20,220 +20,154 @@
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Principal">
-      <a href="#produto">Produto</a>
-      <a href="#passos">Como funciona</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">Recursos</a>
       <a href="#sistemas">SAC e Price</a>
       <a href="#dados">Seus dados</a>
       <a href="demo/index.html">Demonstração</a>
-      <a class="btn btn-lime" href="lp/index.html">Acesso antecipado</a>
+      <a class="btn btn-lime btn-sm" href="lp/index.html">Acesso antecipado</a>
     </nav>
   </div>
 </header>
 
 <main id="conteudo">
 
-  <section class="hero" aria-labelledby="titulo">
+  <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="titulo">
-          <span class="line"><span>Quanto ainda</span></span>
-          <span class="line"><span>falta pagar</span></span>
-          <span class="line"><span>no seu financiamento?</span></span>
-        </h1>
-        <p class="hero-sub reveal-hero">A Novera junta saldo, juros e parcelas de todos os seus contratos numa tela só. E mostra o que deixa de existir quando você antecipa.</p>
-        <div class="hero-cta reveal-hero">
-          <a class="btn btn-lime" href="lp/index.html">Quero acesso antecipado <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"/></svg></span></a>
-          <a class="btn btn-ghost" href="#passos">Ver como funciona <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg></span></a>
+        <h1 class="reveal-hero">Quanto ainda falta pagar no seu financiamento?</h1>
+        <p class="hero-sub reveal-hero">A Novera junta saldo, juros e parcelas de todos os seus contratos em uma tela. E mostra o que deixa de existir quando você antecipa.</p>
+        <div class="hero-actions reveal-hero">
+          <a class="btn btn-lime" href="lp/index.html">Quero acesso antecipado</a>
+          <a class="btn-text" href="#como-funciona">Ver como funciona</a>
         </div>
         <p class="hero-meta reveal-hero">Em desenvolvimento. Os números das telas são exemplos.</p>
       </div>
-
-      <div class="stage" id="produto">
-        <img class="stage-img" src="assets/img/hero-card.webp" width="1817" height="2272" alt="Cartão preto escovado com borda verde-limão flutuando sobre um fundo escuro">
-        <div class="chip chip-a" aria-hidden="true">
-          <small>Saldo devedor, exemplo</small>
-          <b class="num">R$ 286.222</b>
-        </div>
-        <div class="chip chip-b" aria-hidden="true">
-          <small>Juros que você deixa de pagar</small>
-          <b class="num">R$ 164.778</b>
-        </div>
-        <div class="chip chip-c" aria-hidden="true"><span class="dot"></span>Próxima parcela em 3 dias</div>
-        <span class="chip-tag" aria-hidden="true">Dados de exemplo</span>
-      </div>
-    </div>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>SAC</span><span>Price</span><span>Amortização antecipada</span><span>Saldo devedor</span><span>Juros</span><span>Parcelas pagas</span>
-        <span>SAC</span><span>Price</span><span>Amortização antecipada</span><span>Saldo devedor</span><span>Juros</span><span>Parcelas pagas</span>
-      </div>
+      <figure class="hero-media reveal-hero">
+        <img src="assets/img/pessoa-celular.webp" width="1200" height="1500" alt="Mulher sorrindo ao conferir o celular, com luz natural entrando pela janela">
+      </figure>
     </div>
   </section>
 
-  <section class="facts" aria-label="Fatos sobre a Novera">
-    <div class="wrap facts-grid">
-      <div class="fact reveal">
-        <b class="num">2</b>
-        <p>tabelas de amortização, SAC e Price, com a conta mostrada parcela a parcela.</p>
-      </div>
-      <div class="fact reveal">
-        <b class="num">1</b>
-        <p>traço para cada grupo de parcelas. Quem antecipa vê os traços do fim desaparecerem.</p>
-      </div>
-      <div class="fact reveal">
-        <b class="num">0</b>
-        <p>senhas de banco pedidas. Você informa valor, taxa e prazo do contrato.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="steps" id="passos" aria-labelledby="passos-titulo">
-    <div class="wrap steps-pin">
-      <div class="steps-head">
-        <h2 id="passos-titulo">Veja a dívida encolher, passo a passo</h2>
-        <p>Cada passo mostra o que muda no seu contrato. Role para avançar.</p>
+  <section class="section" id="como-funciona" aria-labelledby="passos-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 id="passos-titulo" class="reveal">Veja a dívida diminuir, passo a passo</h2>
+        <ol class="steps">
+          <li class="step is-on">
+            <h3>Cadastre o contrato</h3>
+            <p>Valor financiado, taxa, prazo e sistema de amortização. Não pedimos senha do banco.</p>
+          </li>
+          <li class="step">
+            <h3>Acompanhe o saldo</h3>
+            <p>Veja quanto ainda deve, quanto é juro e quantas parcelas já foram pagas.</p>
+          </li>
+          <li class="step">
+            <h3>Antecipe e compare</h3>
+            <p>Escolha um valor extra por mês e veja as parcelas do fim saírem do cronograma.</p>
+          </li>
+        </ol>
       </div>
 
-      <ol class="steps-list">
-        <li class="step is-on">
-          <h3>Cadastre o contrato</h3>
-          <p>Valor financiado, taxa, prazo e sistema de amortização. Leva alguns minutos e você não precisa de senha do banco.</p>
-        </li>
-        <li class="step">
-          <h3>Acompanhe o saldo</h3>
-          <p>Veja quanto ainda deve, quanto é juro e quantas parcelas já foram pagas. Marque cada pagamento e o saldo atualiza.</p>
-        </li>
-        <li class="step">
-          <h3>Antecipe e compare</h3>
-          <p>Escolha um valor extra por mês. As parcelas do fim saem do cronograma e a diferença em juros aparece na tela.</p>
-        </li>
-      </ol>
-
-      <figure class="ruler-card" aria-labelledby="ruler-titulo">
-        <figcaption id="ruler-titulo" class="lbl">Apartamento, exemplo: 360 parcelas</figcaption>
+      <figure class="ruler-card reveal" aria-labelledby="ruler-titulo">
+        <figcaption id="ruler-titulo" class="ruler-title">Apartamento de exemplo, 360 parcelas</figcaption>
         <div class="ruler" id="ruler" aria-hidden="true"></div>
-        <p class="ruler-legend" aria-hidden="true">
-          <span><i class="lg-paid"></i>Já pagas</span>
-          <span><i class="lg-open"></i>A pagar</span>
-          <span><i class="lg-gone"></i>Eliminadas pela amortização</span>
-        </p>
         <p class="ruler-note" id="ruler-note" aria-live="polite">Cada traço são 10 parcelas.</p>
         <dl class="ruler-foot">
-          <div><dt>Prazo do exemplo</dt><dd class="num">360 parcelas</dd></div>
           <div><dt>Juros ainda a pagar</dt><dd class="num">R$ 386.216</dd></div>
+          <div><dt>Prazo restante</dt><dd class="num">360 parcelas</dd></div>
         </dl>
       </figure>
     </div>
   </section>
 
-  <section class="features" aria-labelledby="recursos-titulo">
-    <div class="wrap">
-      <h2 id="recursos-titulo" class="reveal">Tudo o que um financiamento pede, numa tela só</h2>
-      <div class="feat-grid">
-        <article class="feat reveal">
-          <span class="idx">01</span>
-          <h3>Todos os contratos, um saldo total</h3>
-          <p>Imóvel, carro, moto ou empréstimo. Cadastre uma vez e veja o total devido e o de cada um.</p>
-          <div class="vis" aria-hidden="true">
-            <div class="row"><b>Apartamento</b><span class="num">R$ 268.900,00</span></div>
-            <div class="row"><b>Carro</b><span class="num">R$ 37.210,00</span></div>
-            <div class="row"><b>Empréstimo</b><span class="num">R$ 6.370,00</span></div>
-          </div>
-        </article>
-
-        <article class="feat reveal">
-          <span class="idx">02</span>
-          <h3>Vencimentos antes do atraso</h3>
-          <p>Próximas parcelas com data e situação. Marcou como paga, e o saldo se atualiza na hora.</p>
-          <div class="vis" aria-hidden="true">
-            <div class="row"><b>Carro, parcela 18</b><span class="tag">Paga</span></div>
-            <div class="row"><b>Apartamento, parcela 39</b><span class="tag">Vence em 6 dias</span></div>
-            <div class="row"><b>Empréstimo, parcela 10</b><span class="tag ghost">A vencer</span></div>
-          </div>
-        </article>
-
-        <article class="feat reveal">
-          <span class="idx">03</span>
-          <h3>Simule antes de antecipar</h3>
-          <p>Escolha o valor extra por mês e compare o prazo e os juros com e sem ele. A decisão continua sua.</p>
-          <div class="vis" aria-hidden="true">
-            <div class="bars">
-              <div><p><span>Sem antecipar</span><span class="num">72 meses</span></p><div class="bar"><i style="width:100%"></i></div></div>
-              <div><p><span>Com R$ 500 por mês</span><span class="num">prazo menor</span></p><div class="bar"><i style="width:64%"></i></div></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="feat reveal">
-          <span class="idx">04</span>
-          <h3>Você vê a conta, não só o boleto</h3>
-          <p>Cada parcela separa juros e amortização, e mostra o saldo que sobra depois do pagamento.</p>
-          <div class="vis" aria-hidden="true">
-            <div class="row"><b>Parcela 40</b><span class="num">R$ 2.384,00 de juros</span></div>
-            <div class="row"><b>Amortização</b><span class="num">R$ 888,89</span></div>
-            <div class="row"><b>Saldo depois</b><span class="num">R$ 284.444,44</span></div>
-          </div>
-        </article>
+  <section class="section" id="recursos" aria-labelledby="recursos-titulo">
+    <div class="wrap split split-photo">
+      <figure class="photo reveal">
+        <img src="assets/img/pessoa-notebook.webp" width="1200" height="1500" loading="lazy" alt="Homem sentado à mesa de madeira, conferindo as contas no notebook">
+      </figure>
+      <div>
+        <h2 id="recursos-titulo" class="reveal">Você vê a conta, não só o boleto</h2>
+        <ul class="rows">
+          <li class="row reveal">
+            <h3>Todos os contratos em um lugar</h3>
+            <p>Imóvel, carro, moto ou empréstimo. Cadastre uma vez e veja o total devido.</p>
+          </li>
+          <li class="row reveal">
+            <h3>Vencimentos antes do atraso</h3>
+            <p>Próximas parcelas com data e situação. Marcou como paga, o saldo se atualiza.</p>
+          </li>
+          <li class="row reveal">
+            <h3>Cada parcela separada</h3>
+            <p>Juros, amortização e o saldo que sobra depois do pagamento, parcela a parcela.</p>
+          </li>
+          <li class="row reveal">
+            <h3>Simule antes de antecipar</h3>
+            <p>Compare prazo e juros com e sem o valor extra. A decisão continua sua.</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="compare" id="sistemas" aria-labelledby="sistemas-titulo">
+  <section class="section" id="sistemas" aria-labelledby="sistemas-titulo">
     <div class="wrap">
       <h2 id="sistemas-titulo" class="reveal">SAC ou Price: a diferença está na conta</h2>
-      <div class="compare-grid">
+      <div class="compare">
         <article class="sys reveal">
           <h3>SAC</h3>
           <p>A amortização é igual todo mês. A parcela começa maior e cai ao longo do contrato.</p>
           <dl class="figs">
             <div><dt>Primeira parcela</dt><dd class="num">R$ 1.833,33</dd></div>
             <div><dt>Última parcela</dt><dd class="num">R$ 841,67</dd></div>
-            <div><dt>Total de juros</dt><dd class="num lime">R$ 60.500,00</dd></div>
+            <div><dt>Total de juros</dt><dd class="num">R$ 60.500,00</dd></div>
           </dl>
         </article>
-        <article class="sys light reveal">
+        <article class="sys reveal">
           <h3>Price</h3>
           <p>A parcela é fixa do início ao fim. Começa menor, mas no total você paga mais juros.</p>
           <dl class="figs">
             <div><dt>Primeira parcela</dt><dd class="num">R$ 1.434,71</dd></div>
             <div><dt>Última parcela</dt><dd class="num">R$ 1.434,71</dd></div>
-            <div><dt>Total de juros</dt><dd class="num lime">R$ 72.165,14</dd></div>
+            <div><dt>Total de juros</dt><dd class="num">R$ 72.165,14</dd></div>
           </dl>
         </article>
       </div>
-      <p class="compare-note">Exemplo: R$ 100.000 em 120 meses, com 1% ao mês. Estimativa sem tarifas, seguros nem correção monetária.</p>
+      <p class="note reveal">Exemplo: R$ 100.000 em 120 meses, com 1% ao mês. Estimativa sem tarifas, seguros nem correção monetária.</p>
     </div>
   </section>
 
-  <section class="trust" id="dados" aria-labelledby="dados-titulo">
+  <section class="section" id="dados" aria-labelledby="dados-titulo">
     <div class="wrap">
       <h2 id="dados-titulo" class="reveal">Seus dados ficam com você</h2>
-      <div class="trust-grid">
-        <article class="trust-card reveal">
+      <div class="trust">
+        <div class="reveal">
           <h3>Sem senha de banco</h3>
-          <p>Para acompanhar um contrato bastam valor, taxa e prazo. Nenhuma senha bancária é pedida.</p>
-        </article>
-        <article class="trust-card reveal">
+          <p>Para acompanhar um contrato bastam valor, taxa e prazo.</p>
+        </div>
+        <div class="reveal">
           <h3>Você escolhe o que guardar</h3>
-          <p>Pedimos só o necessário, e você pode apagar tudo quando quiser, como a LGPD prevê.</p>
-        </article>
-        <article class="trust-card reveal">
+          <p>Pedimos só o necessário. Você pode apagar tudo quando quiser, como a LGPD prevê.</p>
+        </div>
+        <div class="reveal">
           <h3>Não somos banco</h3>
-          <p>A Novera não empresta dinheiro nem vende crédito. Ela ajuda a acompanhar o que você já contratou.</p>
-        </article>
+          <p>Não emprestamos dinheiro nem vendemos crédito. Ajudamos a acompanhar o que você já contratou.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="final" aria-labelledby="final-titulo">
-    <div class="wrap">
-      <h2 id="final-titulo" class="reveal">Entre antes do lançamento.</h2>
-      <div class="final-row reveal">
-        <p>Estamos construindo a Novera. Quem entra na lista ajuda a decidir o que sai primeiro.</p>
-        <div class="hero-cta">
-          <a class="btn btn-black" href="lp/index.html">Quero acesso antecipado <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"/></svg></span></a>
-          <a class="btn btn-ghost" style="color:var(--black);box-shadow:inset 0 0 0 1.5px var(--black)" href="demo/index.html">Testar a demonstração</a>
+  <section class="section final" aria-labelledby="final-titulo">
+    <div class="wrap final-grid">
+      <figure class="photo reveal">
+        <img src="assets/img/pessoa-cafe.webp" width="1200" height="1500" loading="lazy" alt="Mulher sorrindo, segurando uma xícara de café em frente a uma parede clara">
+      </figure>
+      <div class="final-copy">
+        <h2 id="final-titulo" class="reveal">Entre antes do lançamento.</h2>
+        <p class="reveal">Estamos construindo a Novera. Quem entra na lista ajuda a decidir o que sai primeiro.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-lime" href="lp/index.html">Quero acesso antecipado</a>
+          <a class="btn-text" href="demo/index.html">Testar a demonstração</a>
         </div>
       </div>
     </div>
@@ -242,17 +176,14 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div>
-      <a class="brand" href="index.html">
-        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#c6f432"/><path fill="#0a0a0a" d="M7 8h3.6v14H7zM13.2 11.5h3.6V22h-3.6zM19.4 15H23v7h-3.6z"/></svg>
-        Novera
-      </a>
-      <small>Controle de financiamentos. Os valores desta página são exemplos.</small>
-    </div>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#c6f432"/><path fill="#0a0a0a" d="M7 8h3.6v14H7zM13.2 11.5h3.6V22h-3.6zM19.4 15H23v7h-3.6z"/></svg>
+      Novera
+    </a>
+    <p>Controle de financiamentos. Os valores desta página são exemplos. As fotos são ilustrativas.</p>
     <nav aria-label="Rodapé">
       <a href="demo/index.html">Demonstração</a>
       <a href="lp/index.html">Acesso antecipado</a>
-      <a href="#sistemas">SAC e Price</a>
     </nav>
   </div>
 </footer>
