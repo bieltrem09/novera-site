@@ -46,7 +46,40 @@
       </div>
       <figure class="hero-media reveal-hero">
         <img src="assets/img/pessoa-celular.webp" width="1200" height="1500" alt="Mulher sorrindo ao conferir o celular, com luz natural entrando pela janela">
+        <div class="float-card">
+          <p class="float-k">Saldo devedor de exemplo</p>
+          <p class="float-v num">R$ 286.222</p>
+          <p class="float-s">38 de 360 parcelas pagas</p>
+        </div>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="painel" aria-labelledby="painel-titulo">
+    <div class="wrap">
+      <h2 id="painel-titulo" class="reveal">Tudo o que você precisa ver, numa tela</h2>
+      <p class="lead reveal">Três leituras do mesmo contrato. Os números são de um exemplo.</p>
+      <div class="panels">
+        <article class="panel reveal">
+          <p class="panel-k">Saldo devedor</p>
+          <p class="panel-v num">R$ 286.222</p>
+          <div class="meter" role="img" aria-label="Cerca de 10% do valor financiado já quitado"><span style="width: 10.5%"></span></div>
+          <p class="panel-s">Cerca de 10% do valor financiado já quitado.</p>
+        </article>
+        <article class="panel reveal">
+          <p class="panel-k">Próximas parcelas</p>
+          <ul class="queue">
+            <li><span>Parcela 38</span><span class="num">10/06</span><span class="tag tag-paid">Paga</span></li>
+            <li><span>Parcela 39</span><span class="num">10/07</span><span class="tag">A vencer</span></li>
+            <li><span>Parcela 40</span><span class="num">10/08</span><span class="tag">A vencer</span></li>
+          </ul>
+        </article>
+        <article class="panel reveal">
+          <p class="panel-k">Juros e abate na primeira parcela</p>
+          <div class="split-mini" role="img" aria-label="Na primeira parcela de um exemplo, a maior parte vai para os juros e uma parte pequena abate a dívida."><span class="sm-juros"></span><span class="sm-abate"></span></div>
+          <p class="panel-s">Num exemplo de R$ 300.000 em 360 meses, a 10% ao ano, quase tudo vai para o juro no começo.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -79,6 +112,49 @@
           <div><dt>Prazo restante</dt><dd class="num">360 parcelas</dd></div>
         </dl>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="tipos" aria-labelledby="tipos-titulo">
+    <div class="wrap">
+      <h2 id="tipos-titulo" class="reveal">Imóvel, carro ou empréstimo: cada contrato tem a sua conta</h2>
+      <div class="tabs-wrap reveal">
+        <div class="tabs" role="tablist" aria-label="Tipo de contrato">
+          <button type="button" role="tab" id="tab-imovel" aria-controls="p-imovel" aria-selected="true" tabindex="0">Imóvel</button>
+          <button type="button" role="tab" id="tab-veiculo" aria-controls="p-veiculo" aria-selected="false" tabindex="-1">Veículo</button>
+          <button type="button" role="tab" id="tab-emprestimo" aria-controls="p-emprestimo" aria-selected="false" tabindex="-1">Empréstimo</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-imovel" aria-labelledby="tab-imovel">
+          <div class="tab-text">
+            <h3>Financiamento de imóvel</h3>
+            <p>Prazos longos, que podem passar de 30 anos. No começo, boa parte da parcela vai para os juros, então o saldo cai devagar. Antecipar cedo costuma mudar mais o total.</p>
+          </div>
+          <dl class="tab-facts">
+            <div><dt>O que a Novera mostra</dt><dd>Saldo, juros e prazo restante, com o efeito de cada valor extra.</dd></div>
+            <div><dt>Exemplo</dt><dd>360 parcelas, sistema Price.</dd></div>
+          </dl>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-veiculo" aria-labelledby="tab-veiculo" hidden>
+          <div class="tab-text">
+            <h3>Financiamento de veículo</h3>
+            <p>Prazos mais curtos, em geral de 12 a 60 meses. Vale ver em quantos meses o carro fica quitado e quanto de juro ainda falta pagar.</p>
+          </div>
+          <dl class="tab-facts">
+            <div><dt>O que a Novera mostra</dt><dd>Parcelas pagas, quanto falta e em que mês o contrato termina.</dd></div>
+            <div><dt>Exemplo</dt><dd>48 parcelas, sistema SAC.</dd></div>
+          </dl>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-emprestimo" aria-labelledby="tab-emprestimo" hidden>
+          <div class="tab-text">
+            <h3>Empréstimo com parcelas</h3>
+            <p>Pode ser pessoal ou com garantia. Confira quanto ainda falta pagar e quanto do total já é juro, antes de decidir se vale pagar mais.</p>
+          </div>
+          <dl class="tab-facts">
+            <div><dt>O que a Novera mostra</dt><dd>Saldo devedor, juros do contrato e o efeito de cada antecipação.</dd></div>
+            <div><dt>Exemplo</dt><dd>24 parcelas, sistema Price.</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -154,6 +230,18 @@
           <h3>Não somos banco</h3>
           <p>Não emprestamos dinheiro nem vendemos crédito. Ajudamos a acompanhar o que você já contratou.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas" aria-labelledby="perg-titulo">
+    <div class="wrap faq-main">
+      <h2 id="perg-titulo" class="reveal">Perguntas frequentes</h2>
+      <div class="qa reveal">
+        <details><summary>A Novera já está disponível?</summary><p>Ainda não. Estamos construindo o produto. Entrar na lista de acesso antecipado não garante uma data.</p></details>
+        <details><summary>A Novera pede a senha do meu banco?</summary><p>Não. Você informa os dados do contrato: valor, taxa, prazo e sistema de amortização.</p></details>
+        <details><summary>Os números batem com o boleto?</summary><p>Podem não bater. Seguros, tarifas e correções como a TR não entram na estimativa. O número oficial é o da instituição credora.</p></details>
+        <details><summary>Vale sempre antecipar?</summary><p>Não necessariamente. Depende da taxa do contrato e da sua reserva. A Novera mostra o efeito no contrato, mas não dá consultoria financeira.</p></details>
       </div>
     </div>
   </section>

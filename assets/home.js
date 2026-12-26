@@ -79,6 +79,31 @@
     }
   }
 
+  // Tipos de contrato: abas com setas, Home e End
+  var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function ativar(aba, focar) {
+    abas.forEach(function (a) {
+      var on = a === aba;
+      a.setAttribute('aria-selected', String(on));
+      a.tabIndex = on ? 0 : -1;
+      document.getElementById(a.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focar) aba.focus();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener('click', function () { ativar(a, false); });
+    a.addEventListener('keydown', function (e) {
+      var j = -1;
+      if (e.key === 'ArrowRight') j = (i + 1) % abas.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + abas.length) % abas.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = abas.length - 1;
+      if (j < 0) return;
+      e.preventDefault();
+      ativar(abas[j], true);
+    });
+  });
+
   // Sem movimento ou sem GSAP: tudo visível, no estado final
   if (reduce || !window.gsap) {
     document.querySelectorAll('.reveal, .reveal-hero').forEach(function (el) { el.style.opacity = 1; });
