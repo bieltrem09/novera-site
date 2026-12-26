@@ -7,6 +7,12 @@ const FORM_ENDPOINT = '';
   var N = window.Novera;
   var $ = function (id) { return document.getElementById(id); };
 
+  /* Cabeçalho: ganha a linha inferior ao rolar a página */
+  var topo = document.querySelector('.top');
+  var onScroll = function () { topo.classList.toggle('is-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   /* Calculadora */
   var calc = $('calc-form'), ruler = $('c-ruler'), range = $('c-range');
   var fields = { saldo: $('c-saldo'), juros: $('c-juros'), meses: $('c-meses'), extra: $('c-extra') };
