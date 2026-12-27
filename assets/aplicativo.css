@@ -1,0 +1,63 @@
+/* Aplicativo em breve: foto do aparelho com a tela inicial feita em código */
+.aplicativo { overflow: clip; }
+.app-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.app-foto { position: relative; width: min(100%, 580px); margin-left: auto; }
+.app-foto img { display: block; width: 100%; height: auto; }
+.app-tela { position: absolute; left: 12.25%; top: 4.22%; width: 49.06%; height: 84.1%; overflow: hidden; border-radius: 14.2% / 6.45%; background: #fff; color: var(--ink); container-type: inline-size; display: flex; flex-direction: column; }
+.app-tela > * { font-size: 4.9cqw; line-height: 1.3; }
+.app-tela p, .app-tela ul { margin: 0; padding: 0; list-style: none; }
+.app-tela small { display: block; font-size: .8em; }
+.ln { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.an-topo { position: relative; flex: none; padding: 1em 1.3em 3.1em; background: var(--lime); overflow: hidden; }
+.an-hora { display: flex; justify-content: space-between; align-items: center; padding: 0 .7em 0 .9em; font-size: .9em; }
+.an-hora b { font-weight: 600; } .an-hora span { display: flex; gap: .35em; } .an-hora svg { height: .75em; width: auto; }
+.an-marca { display: flex; align-items: center; gap: .5em; margin: 1.5em 0 1.3em; }
+.an-marca > svg:first-child { width: 1.15em; } .an-marca b { flex: 1; font-weight: 600; font-size: 1.1em; letter-spacing: -.02em; }
+.an-marca .ln { width: 1.45em; margin-left: .45em; }
+.an-topo > strong { position: relative; z-index: 1; display: block; font-weight: 500; font-size: 2.55em; line-height: 1.12; letter-spacing: -.045em; }
+.an-topo > strong small { display: inline; font-size: .55em; letter-spacing: -.02em; }
+.an-topo em { position: relative; z-index: 1; display: inline-block; margin-top: .7em; padding: .3em .85em; border-radius: 99px; background: var(--ink); color: #fff; font-style: normal; font-size: .84em; }
+.an-barras { position: absolute; right: -.6em; bottom: -.5em; width: 8.4em; color: #93cb4c; }
+.an-barras svg { display: block; width: 100%; fill: currentColor; }
+
+.an-corpo { flex: 1; position: relative; margin-top: -1.7em; padding: 1em 1em 0; border-radius: 1.6em 1.6em 0 0; background: #fff; }
+.an-prox { display: flex; align-items: center; justify-content: space-between; padding: .85em 1em; border-radius: 1.25em; background: var(--ink); color: #fff; }
+.an-prox small { color: #b9bdb1; } .an-prox b { font-weight: 500; font-size: 1.5em; line-height: 1.3; letter-spacing: -.03em; }
+.an-prox i { display: grid; place-items: center; width: 2.7em; height: 2.7em; border-radius: 50%; background: var(--lime); color: var(--ink); } .an-prox .ln { width: 1.4em; stroke-width: 2.2; }
+.an-corpo .an-h { margin: 1em .15em .15em; font-weight: 600; }
+.an-corpo li { display: flex; align-items: center; gap: .7em; padding: .48em .15em; }
+.an-corpo li small { color: var(--muted); } .an-corpo li span { flex: 1; line-height: 1.25; } .an-corpo li b { font-weight: 600; }
+.an { position: relative; display: grid; place-items: center; width: 2.75em; height: 2.75em; }
+.an > svg:first-child { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: #e6eadf; stroke-width: 3; }
+.an circle + circle { stroke: #6fae22; stroke-linecap: round; stroke-dasharray: var(--p) 100; transition: stroke-dashoffset 1.1s var(--ease) .35s; }
+.an .ln { width: 1.35em; }
+.an-vera { display: flex; align-items: center; gap: .7em; margin-top: .55em; padding: .7em .8em; border-radius: 1.1em; background: #edf8dd; font-size: .9em; line-height: 1.3; }
+.an-vera i { flex: none; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--ink); color: var(--lime); } .an-vera svg { width: 48%; fill: currentColor; } .an-vera b { font-weight: 600; }
+.an-abas { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; padding: .55em .5em 1.35em; border-top: 1px solid #e6eadf; text-align: center; color: #70766a; }
+.an-abas span { display: grid; justify-items: center; gap: .1em; font-size: .7em; } .an-abas .ln { width: 1.9em; }
+.an-abas .is-on { color: var(--ink); font-weight: 600; } .an-abas .is-on .ln { fill: var(--lime); }
+.an-abas .an-mais { align-self: center; place-items: center; place-self: center; width: 3.7em; height: 3.7em; border-radius: 50%; background: var(--ink); color: #fff; }
+.an-ilha { position: absolute; top: 1.25%; left: 50%; width: 31%; height: 3.8%; border-radius: 99px; background: #050505; transform: translateX(-50%); }
+
+.app-texto h2 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.2; letter-spacing: -.025em; max-width: none; }
+.app-texto h2 span, .app-texto h2 strong { display: block; }
+.app-texto h2 strong { margin: .02em 0 .1em -.05em; font-weight: 500; font-size: clamp(5rem, 11.2vw, 10rem); line-height: .95; letter-spacing: -.065em; white-space: nowrap; }
+.lojas { list-style: none; margin: 40px 0 0; padding: 0; max-width: 440px; }
+.lojas li { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 1.15rem; }
+.lojas li:last-child { border-bottom: 1px solid var(--line); }
+.lojas svg { width: 26px; height: 26px; } .lojas strong { flex: 1; font-weight: 600; } .lojas span { color: var(--muted); }
+.app-texto .note { margin-top: 20px; }
+
+/* Entrada: o aparelho sobe e os anéis se preenchem, uma vez */
+.app-foto { transition: transform 1s var(--ease), opacity .6s ease; }
+.app-on .app-foto:not(.is-in) { transform: translateY(40px); opacity: 0; }
+.app-on .app-foto:not(.is-in) .an circle + circle { stroke-dashoffset: var(--p); }
+@media (max-width: 860px) {
+  .app-duo { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .app-texto { order: -1; }
+  .app-foto { width: min(100%, 520px); margin: 0 auto; left: 7%; }
+  .app-texto h2 strong { font-size: min(23vw, 9rem); }
+}
+/* No celular o aparelho cresce; a parte vazia da foto passa da tela e é cortada */
+@media (max-width: 640px) { .app-foto { width: 130%; margin: 0; left: 2.2%; } }
