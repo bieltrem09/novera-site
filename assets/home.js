@@ -48,6 +48,12 @@
 
   // Cartão do topo: separa os milhares enquanto a pessoa digita
   var saldo = document.getElementById('h-saldo');
+  // O valor vai depois do #, que o navegador não envia ao servidor.
+  saldo.form.addEventListener('submit', function (ev) {
+    if (!saldo.value) return;
+    ev.preventDefault();
+    location.href = 'lp/index.html#saldo=' + saldo.value;
+  });
   saldo.addEventListener('input', function () {
     var d = saldo.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9);
     saldo.value = d ? Number(d).toLocaleString('pt-BR') : '';

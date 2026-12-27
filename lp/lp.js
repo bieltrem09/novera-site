@@ -1,6 +1,9 @@
-/* Endereço que recebe o formulário (POST com JSON: nome, email, tipo, consentimento, data).
-   Vazio = modo de demonstração: nada é enviado nem guardado. */
+/* Lista de espera no Supabase (tabela e função em banco/001_lista_de_espera.sql).
+   A chave é a publicável, feita para ficar no site: ela só permite entrar na lista, nunca ler.
+   Endereço vazio = modo de demonstração: nada é enviado nem guardado. */
 const FORM_ENDPOINT = '';
+const FORM_CHAVE = '';
+const POLITICA = '2026-12-27'; // versão da política de privacidade aceita no formulário
 
 (function () {
   'use strict';
@@ -55,8 +58,9 @@ const FORM_ENDPOINT = '';
     }, 600);
   }
 
-  // Valor vindo do cartão do site principal: ?saldo=200.000
-  var vindo = parse(new URLSearchParams(location.search).get('saldo') || '');
+  // Valor vindo do cartão do site principal: #saldo=200.000 (não chega ao servidor)
+  var vindo = parse((location.hash.match(/^#saldo=([\d.]+)$/) || [])[1] || '');
+  if (vindo) { history.replaceState(null, '', '#calc'); $('calc').scrollIntoView(); }
   if (vindo >= rules.saldo.min && vindo <= rules.saldo.max) fields.saldo.value = vindo.toLocaleString('pt-BR');
 
   calc.addEventListener('input', function (ev) {
@@ -119,15 +123,15 @@ const FORM_ENDPOINT = '';
     var timeout = setTimeout(function () { abort.abort(); }, 15000);
     fetch(FORM_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', apikey: FORM_CHAVE },
       signal: abort.signal,
       body: JSON.stringify({ nome: $('f-nome').value.trim(), email: $('f-email').value.trim(),
-                             tipo: $('f-tipo').value, consentimento: true, data: new Date().toISOString() })
+                             tipo: $('f-tipo').value, consentimento: true, politica: POLITICA, site: $('f-site').value })
     }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       done('Você está na lista de acesso antecipado', 'Vamos escrever para o e-mail informado quando houver novidade.');
     }).catch(function () {
-      $('f-falha').textContent = 'Não foi possível enviar seus dados. Verifique a conexão e tente de novo.';
+      $('f-falha').textContent = 'Não foi possível enviar seus dados. Tente de novo ou escreva para novera.app.contato@gmail.com.';
     }).finally(function () {
       clearTimeout(timeout);
       submit.disabled = false;
