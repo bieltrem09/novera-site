@@ -5,6 +5,7 @@ window.NOVERA_CONTATO = {
   telefone: '5519982088364', // só números, com 55 e DDD
   whatsapp: '',   // só números, com 55 e DDD: '5511999999999'
   // Redes sociais: nome do perfil sem @, por exemplo 'novera'. Vazio, o logo aparece com "Em breve"; preenchido, vira link.
+  // Instagram e TikTok já estão escritos como link nas quatro páginas (para o Google ler); se mudar o nome, troque lá também.
   instagram: 'meunovera',
   tiktok: 'novera_controle',
   youtube: ''

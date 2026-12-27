@@ -219,3 +219,4 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.15; letter-spacing: -
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+.hero-sub { text-wrap: balance; }
