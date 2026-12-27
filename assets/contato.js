@@ -1,7 +1,8 @@
 /* CONTATOS DA NOVERA: preencha aqui e o rodapé das três páginas se atualiza sozinho.
    Campo vazio não aparece no site. */
 window.NOVERA_CONTATO = {
-  email: '',      // exemplo: 'nome@gmail.com'
+  email: 'novera.app.contato@gmail.com',
+  telefone: '5519982088364', // só números, com 55 e DDD
   whatsapp: '',   // só números, com 55 e DDD: '5511999999999'
   instagram: ''   // sem @: 'novera'
 };
@@ -41,9 +42,14 @@ window.NOVERA_CONTATO = {
     }
     itens.push(li);
   }
+  function formatar(n) { return n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3'); }
+  if (c.telefone) {
+    var t = c.telefone.replace(/\D/g, '');
+    itens.push(item('Telefone', link(formatar(t), 'tel:+' + t)));
+  }
   if (c.whatsapp) {
     var n = c.whatsapp.replace(/\D/g, '');
-    itens.push(item('WhatsApp', link(n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3'), 'https://wa.me/' + n, true)));
+    itens.push(item('WhatsApp', link(formatar(n), 'https://wa.me/' + n, true)));
   }
   if (c.instagram) itens.push(item('Instagram', link('@' + c.instagram, 'https://www.instagram.com/' + encodeURIComponent(c.instagram) + '/', true)));
 

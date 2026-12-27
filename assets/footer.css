@@ -1,4 +1,4 @@
-/* Rodapé da Novera: palavra gigante com reflexo, status e horário.
+/* Rodapé da Novera: palavra gigante com reflexo e texto legal ao centro.
    Versão em HTML e CSS puros, adaptada do componente "Wordmark Reveal Footer" (21st.dev).
    As cores são definidas aqui dentro, em fundo preto, para ficarem iguais nas três páginas. */
 
@@ -55,52 +55,20 @@
 .foot-copy:hover { border-color: var(--ink); }
 .foot-copy:active { transform: scale(.97); }
 
-/* Faixa: status e horário */
-.foot-band {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 12px 24px;
-  margin: clamp(48px, 6vw, 72px) 0 0;
-  padding: 16px 0;
-  border-top: 1px solid var(--line, #dfe3d9);
-  font-size: .9rem; color: var(--muted, #5a6054);
-}
-.foot-band p { margin: 0; }
-.foot-status { display: inline-flex; align-items: center; gap: 10px; }
-.foot-dot {
-  position: relative; flex: none;
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--lime);
-}
-.foot-halo {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: var(--lime, #a9df63);
-  opacity: 0; pointer-events: none;
-}
-.foot-status.is-lit .foot-halo { animation: foot-halo 2.4s cubic-bezier(.23, 1, .32, 1) .4s infinite; }
-@keyframes foot-halo {
-  from { transform: scale(1); opacity: .7; }
-  to { transform: scale(2.6); opacity: 0; }
-}
-.foot-status-text { opacity: 0; transition: opacity .32s cubic-bezier(.23, 1, .32, 1) .12s; }
-.foot-status.is-lit .foot-status-text { opacity: 1; }
-
-.foot-clock { display: inline-flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
-.foot-clock-time { display: inline-block; overflow: hidden; vertical-align: bottom; }
-.foot-clock-time > span { display: inline-block; font-family: inherit; font-weight: 600; color: var(--ink, #0e0f0c); }
-
 /* Palavra gigante */
 .foot-wordmark {
   position: relative;
   margin-top: clamp(40px, 6vw, 64px);
   font-weight: 700;
-  font-size: clamp(72px, 15vw, 220px);
-  line-height: .9;
+  font-size: clamp(64px, 22.6vw, 330px);
+  text-align: center;
+  line-height: .84;
   letter-spacing: -0.045em;
   color: var(--ink, #0e0f0c);
   white-space: nowrap;
   user-select: none;
   overflow: hidden;
-  padding-bottom: .5em; /* o reflexo aparece nesse espaço e é cortado no fim dele */
+  padding-bottom: .3em; /* o reflexo aparece nesse espaço e é cortado no fim dele */
 }
 /* O reflexo fica num elemento próprio, sem espaçamento interno. Sem suporte (Firefox), simplesmente não aparece. */
 .wm-word {
@@ -115,6 +83,7 @@
 .wm-g { display: inline-block; will-change: transform; }
 .wm-glyph {
   display: inline-block;
+  padding-right: .06em; margin-right: -.06em; /* o espaçamento negativo cortava a borda direita da letra */
   color: var(--ink, #0e0f0c);
   background-image: linear-gradient(105deg, var(--ink, #0e0f0c) 0%, var(--ink, #0e0f0c) 46%, var(--lime, #a9df63) 50%, var(--ink, #0e0f0c) 54%, var(--ink, #0e0f0c) 100%);
   background-size: 250% 100%;
@@ -131,9 +100,8 @@
   .wm-g:hover .wm-glyph { transform: translateY(-6px); }
 }
 
-.foot-legal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; margin: 24px 0 0; padding-bottom: 32px; font-size: .88rem; color: var(--muted); }
-.foot-legal p { margin: 0; max-width: 62em; }
-.foot-legal p + p { margin-top: 8px; }
+.foot-legal { display: grid; justify-items: center; gap: 10px; margin: 24px 0 0; padding-bottom: 32px; text-align: center; font-size: .9rem; color: var(--muted); }
+.foot-legal p { margin: 0; max-width: 54em; text-wrap: balance; }
 .foot-legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .foot-legal a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -145,10 +113,8 @@
   .site-foot { border-radius: 24px 24px 0 0; }
   .foot-cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .foot-contact { grid-column: 1 / -1; }
-  .foot-legal { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foot-halo { display: none; }
-  .foot-status-text, .wm-glyph { transition: none; }
+  .wm-glyph { transition: none; }
 }

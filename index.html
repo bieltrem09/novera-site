@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novera | Quanto ainda falta pagar no seu financiamento</title>
 <meta name="description" content="A Novera junta saldo, juros e parcelas de todos os seus contratos em uma tela e mostra o que muda quando você antecipa.">
-<link rel="icon" href="assets/logo.svg">
+<link rel="icon" href="assets/logo.svg?v=2">
 <link rel="stylesheet" href="assets/home.css">
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/cards.css">
+<link rel="stylesheet" href="assets/texto.css">
 <link rel="stylesheet" href="assets/footer.css">
 </head>
 <body class="over">
@@ -26,9 +27,30 @@
               <li><a href="#o-que-e"><strong>O que é a Novera</strong><span>Para quem serve e o que resolve</span></a></li>
               <li><a href="#painel"><strong>O painel do contrato</strong><span>Saldo, parcelas e juros em uma tela</span></a></li>
               <li><a href="#como-funciona"><strong>Como funciona</strong><span>Do cadastro à simulação, em quatro passos</span></a></li>
-              <li><a href="#tipos"><strong>Tipos de contrato</strong><span>Imóvel, veículo e empréstimo</span></a></li>
+              <li><a href="#acesso-antecipado"><strong>Lançamento</strong><span>As etapas até a Novera abrir</span></a></li>
             </ul>
             <a class="nv-card" href="demo/index.html"><img src="assets/img/pessoa-celular.webp" width="1200" height="1500" loading="lazy" alt=""><span><strong>Testar a demonstração</strong>Com dados fictícios, sem cadastro</span></a>
+          </div>
+        </li>
+        <li class="nv-item">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-contratos">Contratos<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel nv-panel-tipos" id="nv-contratos">
+            <ul>
+              <li><a href="#tab-imovel"><img src="assets/img/ilus-imovel.webp" width="1200" height="900" loading="lazy" alt=""><strong>Imóvel</strong><span>Prazos longos, até mais de 30 anos</span></a></li>
+              <li><a href="#tab-veiculo"><img src="assets/img/ilus-veiculo.webp" width="1200" height="900" loading="lazy" alt=""><strong>Veículo</strong><span>Carro ou moto, de 12 a 60 meses</span></a></li>
+              <li><a href="#tab-emprestimo"><img src="assets/img/ilus-emprestimo.webp" width="1200" height="900" loading="lazy" alt=""><strong>Empréstimo</strong><span>Pessoal, consignado ou com garantia</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nv-item">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-simular">Simular<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel nv-panel-wide" id="nv-simular">
+            <ul>
+              <li><a href="lp/index.html#calc"><strong>Calculadora de antecipação</strong><span>Veja meses e juros a menos pagando mais</span></a></li>
+              <li><a href="demo/index.html"><strong>Demonstração completa</strong><span>Adicione contratos e marque parcelas</span></a></li>
+              <li><a href="#antecipar"><strong>Vale a pena antecipar?</strong><span>Quatro pontos antes de decidir</span></a></li>
+            </ul>
+            <a class="nv-conta" href="lp/index.html#calc"><span>R$ 300 a mais por mês</span><strong>6 anos e 2 meses a menos</strong><span>Dívida de R$ 200.000, 240 meses, 10,5% ao ano. Estimativa.</span></a>
           </div>
         </li>
         <li class="nv-item">
@@ -37,15 +59,13 @@
             <ul>
               <li><a href="#evolucao"><strong>Por que a dívida demora a cair</strong><span>Quanto de cada parcela é juro</span></a></li>
               <li><a href="#sistemas"><strong>SAC ou Price</strong><span>A diferença entre os dois sistemas</span></a></li>
-              <li><a href="#antecipar"><strong>Antes de antecipar</strong><span>Quatro pontos para conferir</span></a></li>
               <li><a href="#perguntas"><strong>Perguntas frequentes</strong><span>Dúvidas sobre dados, valores e acesso</span></a></li>
             </ul>
           </div>
         </li>
         <li class="nv-item"><a class="nv-link" href="#dados">Seus dados</a></li>
         <li class="nv-item"><a class="nv-link" href="#contato">Contato</a></li>
-        <li class="nv-item nv-only-mobile"><a class="nv-link" href="demo/index.html">Demonstração</a></li>
-        <li class="nv-item nv-only-mobile"><a class="nv-link" href="lp/index.html">Entrar na lista</a></li>
+        <li class="nv-item nv-only-mobile"><a class="nv-link" href="lp/index.html#acesso">Entrar na lista</a></li>
       </ul>
     </nav>
     <a class="nv-btn" href="lp/index.html">Acesso antecipado</a>
@@ -60,7 +80,7 @@
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="hero-tag reveal-hero"><span>Em desenvolvimento</span>Lista de acesso antecipado aberta</p>
-        <h1 id="hero-titulo" class="reveal-hero">Quanto ainda falta pagar no seu financiamento?</h1>
+        <h1 id="hero-titulo" class="reveal-hero" aria-label="Quanto ainda falta pagar do seu financiamento?">Quanto ainda falta pagar do seu <span class="gira"><span class="is-on">financiamento?</span><span>apartamento?</span><span>carro?</span><span>empréstimo?</span></span></h1>
         <p class="hero-sub reveal-hero">Saldo, juros e parcelas de todos os seus contratos em uma tela.</p>
       </div>
       <form class="hero-card reveal-hero" action="lp/index.html#calc" method="get">
@@ -101,7 +121,7 @@
         <i></i><i></i><i></i><i></i><i></i>
         <div class="phone" aria-hidden="true">
           <div class="ph-top"><b>Seus contratos</b><span>3</span></div>
-          <div class="ph-main"><small>Apartamento, saldo devedor</small><strong class="num">R$ 286.222</strong><div class="ph-bar"><span></span></div><small>38 de 360 parcelas pagas</small></div>
+          <div class="ph-main"><small>Apartamento, saldo devedor</small><strong class="num" data-conta="286222">R$ 286.222</strong><div class="ph-bar"><span></span></div><small>38 de 360 parcelas pagas</small></div>
           <p class="ph-h">Próximas parcelas</p>
           <ul><li><span>Carro<small>Parcela 18</small></span><b class="num">R$ 2.071</b></li><li><span>Apartamento<small>Parcela 39</small></span><b class="num">R$ 3.280</b></li><li><span>Empréstimo<small>Parcela 10</small></span><b class="num">R$ 1.059</b></li></ul>
           <p class="ph-btn">Simular antecipação</p>
@@ -332,12 +352,24 @@
     </div>
   </section>
 
-  <section class="last" aria-labelledby="final-titulo">
+  <section class="last" id="acesso-antecipado" aria-labelledby="final-titulo">
     <div class="wrap">
-      <div class="last-in reveal">
-        <h2 id="final-titulo">Entre antes do lançamento</h2>
-        <p>Quem está na lista é avisado primeiro e ajuda a decidir o que sai antes: imóvel, veículo ou empréstimo. Não gera cobrança nem compromisso.</p>
-        <a class="btn btn-ink" href="lp/index.html#acesso">Quero acesso antecipado</a>
+      <div class="last-in">
+        <div class="last-text">
+          <h2 id="final-titulo">Entre antes do lançamento</h2>
+          <p>Deixe seu nome e o tipo de contrato que você quer acompanhar. É isso que define o que construímos primeiro.</p>
+          <ul class="last-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Você é avisado antes de todo mundo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ajuda a escolher entre imóvel, veículo e empréstimo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem cobrança e sem compromisso</li>
+          </ul>
+          <p class="last-acts"><a class="btn btn-ink" href="lp/index.html#acesso">Quero acesso antecipado</a><a class="last-link" href="demo/index.html">Ver a demonstração</a></p>
+        </div>
+        <ol class="etapas" aria-label="Etapas até o lançamento">
+          <li><strong>Agora</strong><span>Lista aberta</span></li>
+          <li><strong>Testes</strong><span>Um grupo pequeno, chamado da lista, usa com contratos próprios</span></li>
+          <li><strong>Lançamento</strong><span>Abre primeiro para quem está na lista. Ainda sem data definida</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -374,28 +406,23 @@
         </nav>
         <div class="foot-contact" id="contato">
           <h3>Contato</h3>
-          <ul data-contato><li>O e-mail de atendimento da Novera será publicado aqui.</li></ul>
+          <ul data-contato><li><span>E-mail</span><a href="mailto:novera.app.contato@gmail.com">novera.app.contato@gmail.com</a></li><li><span>Telefone</span><a href="tel:+5519982088364">(19) 98208-8364</a></li></ul>
           <p>Nunca pedimos senha de banco, código por mensagem ou pagamento para entrar na lista.</p>
         </div>
       </div>
-    </div>
-    <div class="foot-band">
-      <p class="foot-status"><span class="foot-dot" aria-hidden="true"><span class="foot-halo"></span></span><span class="foot-status-text">Em desenvolvimento. Os números são exemplos.</span></p>
-      <p class="foot-clock"><span>Brasília</span><span class="foot-clock-time"><span data-clock>--:--</span></span></p>
     </div>
     <div class="foot-wordmark" data-word="NOVERA" role="img" aria-label="Novera">
       <div class="wm-word"><div class="wm-row"></div></div>
     </div>
     <div class="foot-legal">
-      <div>
-        <p>A Novera não é banco, não concede crédito e não dá consultoria financeira. Os cálculos são estimativas e não incluem seguros, tarifas nem correção por TR. O valor oficial é o da instituição credora.</p>
-        <p>© <span data-year>2026</span> Novera.</p>
-      </div>
+      <p>A Novera não é banco, não concede crédito e não dá consultoria financeira. Os cálculos são estimativas e não incluem seguros, tarifas nem correção por TR. O valor oficial é o da instituição credora.</p>
+      <p>© <span data-year>2026</span> Novera.</p>
       <a href="#conteudo">Voltar ao topo</a>
     </div>
   </div>
 </footer>
 
+<script src="assets/texto.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/finance.js"></script>

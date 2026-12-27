@@ -29,7 +29,7 @@
   // 2. Revelações ao rolar, em lotes para ficar em cascata
   if (ST) {
     var lotes = pageLanding
-      ? ['.section > h2', '.about-head', '.about-col', '.not-list li', '.steps li', '.answers > *', '.faq summary', '.signup-box', '.problem-end', '.scene', '.kind', '.vs-col']
+      ? ['.about-head', '.about-col', '.not-list li', '.steps li', '.answers > *', '.faq summary', '.signup-box', '.problem-end', '.scene', '.kind', '.vs-col']
       : ['.card', '.totals', '.parc', '.stats', '.closing'];
     lotes.forEach(function (sel) {
       var els = $$(sel).filter(function (el) { return !el.closest('.hero'); });

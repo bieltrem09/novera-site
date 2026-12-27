@@ -5,7 +5,7 @@
   if (!nv) return;
   var toggle = nv.querySelector('.nv-toggle');
   var itens = Array.prototype.slice.call(nv.querySelectorAll('.nv-item')).filter(function (i) { return i.querySelector('.nv-panel'); });
-  var largo = window.matchMedia('(min-width: 961px)');
+  var largo = window.matchMedia('(min-width: 1081px)');
   var ponteiro = window.matchMedia('(hover: hover) and (pointer: fine)');
   var espera;
   nv.classList.add('is-ready');

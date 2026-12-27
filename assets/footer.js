@@ -1,5 +1,5 @@
 /* Rodapé da Novera: monta a palavra, sorteia as letras uma vez quando o rodapé aparece,
-   acende o status e mantém o horário de Brasília. Sem movimento (preferência do sistema) ou sem
+   com um brilho ao passar o ponteiro. Sem movimento (preferência do sistema) ou sem
    Web Animations API, tudo fica no estado final. */
 (function () {
   'use strict';
@@ -45,32 +45,8 @@
     });
   }
 
-  // Horário de Brasília, atualizado a cada minuto
-  var relogio = foot.querySelector('[data-clock]');
-  var fmt = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Sao_Paulo' });
-  function atualizarHora() {
-    if (relogio) relogio.textContent = fmt.format(new Date());
-  }
-  atualizarHora();
-  setInterval(atualizarHora, 30000);
-
-  var status = foot.querySelector('.foot-status');
-
-  function acender() {
-    status.classList.add('is-lit');
-    if (relogio && podeAnimar) {
-      relogio.animate(
-        [{ transform: 'translateY(100%)' }, { transform: 'translateY(0%)' }],
-        { duration: 380, easing: EASE, fill: 'backwards' }
-      );
-    }
-  }
-
-  // Sem movimento: tudo aparece de uma vez
-  if (!podeAnimar) {
-    status.classList.add('is-lit');
-    return;
-  }
+  // Sem movimento: a palavra já está no lugar
+  if (!podeAnimar) return;
 
   // Com movimento: as letras sobem uma vez, quando a palavra chega à tela
   word.classList.add('wm-pending');
@@ -85,8 +61,6 @@
         { duration: 620, delay: 300 + i * 70, easing: EASE, fill: 'backwards' }
       );
     });
-    var fim = 300 + (letras.length - 1) * 70 + 620;
-    setTimeout(acender, fim + 500);
   }
 
   var observador = new IntersectionObserver(function (entradas) {

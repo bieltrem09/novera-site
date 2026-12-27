@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var cards = document.querySelectorAll('.kind, .vs-col, .evo-row, .fan');
+  var cards = document.querySelectorAll('.kind, .vs-col, .evo-row, .fan, .etapas');
   if (!cards.length) return;
   document.documentElement.classList.add('cards-on');
   var io = new IntersectionObserver(function (es) {

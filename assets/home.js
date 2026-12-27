@@ -38,6 +38,14 @@
     palavras[0].classList.add('is-on');
   }
 
+  // Fotos: a imagem assenta no quadro quando entra na tela
+  if (!reduce && window.gsap && window.ScrollTrigger) {
+    window.gsap.utils.toArray('main .photo img').forEach(function (img) {
+      window.gsap.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: img.parentNode, start: 'top 85%', once: true } });
+    });
+    window.gsap.fromTo('.nums li', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.12, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.nums', start: 'top 75%', once: true } });
+  }
+
   // Cartão do topo: separa os milhares enquanto a pessoa digita
   var saldo = document.getElementById('h-saldo');
   saldo.addEventListener('input', function () {
@@ -56,6 +64,17 @@
     });
     if (focar) aba.focus();
   }
+  // Links do menu para um tipo de contrato já abrem a aba certa
+  function abrirDoLink(hash) {
+    var aba = /^#tab-/.test(hash) && document.getElementById(hash.slice(1));
+    if (aba) ativar(aba, false);
+  }
+  abrirDoLink(location.hash);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#tab-"]');
+    if (a) abrirDoLink(a.getAttribute('href'));
+  });
+
   abas.forEach(function (a, i) {
     a.addEventListener('click', function () { ativar(a, false); });
     a.addEventListener('keydown', function (e) {
