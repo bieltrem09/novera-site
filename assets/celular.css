@@ -1,0 +1,90 @@
+/* Só no celular: este arquivo é carregado com media="(max-width: 640px)". Nada aqui muda o computador. */
+.section { padding-block: 76px; }
+.flush, .joined { padding-top: 0; }
+.duo { gap: 28px; }
+
+/* Toque no título para abrir e fechar (montado por celular.js) */
+.cel-item > .cel-titulo { margin: 0; }
+.cel-b { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cel-b::after { content: ''; flex: none; width: 9px; height: 9px; margin: -5px 5px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .24s var(--ease, cubic-bezier(.23, 1, .32, 1)); }
+.cel-b[aria-expanded="true"]::after { transform: translateY(5px) rotate(225deg); }
+.cel-b:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+.cel-item.is-fechado > :not(.cel-titulo) { display: none; }
+.cel-item.is-mexido:not(.is-fechado) > :not(.cel-titulo) { animation: cel-abre .28s cubic-bezier(.23, 1, .32, 1); }
+.cel-extra.is-mexido { animation: cel-abre .28s cubic-bezier(.23, 1, .32, 1); }
+@keyframes cel-abre { from { opacity: 0; transform: translateY(-6px); } }
+.cel-extra.is-fora { display: none !important; }
+.cel-mais { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 20px; padding: 0 20px; border: 1px solid #8f9587; border-radius: 99px; background: none; color: inherit; font: 600 1rem/1.2 'Instrument', system-ui, sans-serif; cursor: pointer; transition: transform .16s cubic-bezier(.23, 1, .32, 1); }
+.cel-mais:active { transform: scale(.98); }
+
+/* Cartões que passam para o lado; o próximo aparece na borda */
+.scenes, .kinds, .contracts { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(50% - 50vw); padding-inline: 16px; scroll-padding-inline: 16px; }
+.scenes::-webkit-scrollbar, .kinds::-webkit-scrollbar, .vr-perg::-webkit-scrollbar, .contracts::-webkit-scrollbar { display: none; }
+.scenes > *, .kinds > *, .contracts > * { flex: 0 0 82%; scroll-snap-align: start; }
+.scenes { width: auto; max-width: none; margin-inline: 0; }
+
+/* Site: abertura da página */
+.hero .hero-bg { height: 430px; }
+main > .hero::after { height: 432px; }
+.hero .hero-in { padding-top: 236px; gap: 24px; }
+
+/* Site: passos, SAC e Price, parcelas */
+.nums li { padding: 10px 0 10px 44px; }
+.nums li::before { top: 20px; font-size: 1.9rem; }
+.nums p { margin: 0 0 14px; }
+.sys { padding: 12px 20px; border-radius: 22px; }
+.sys h3 { font-size: 1.6rem; }
+.sys > p { margin: 4px 0 0; }
+.sys .figs { margin: 18px 0 8px; }
+.compare { gap: 10px; }
+.evo { margin-top: 32px; }
+
+/* Vera: perguntas em uma linha que passa para o lado */
+.vr-nome { margin-top: 12px; }
+.vr-perg { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: 16px; }
+.vr-perg button { flex: none; white-space: nowrap; }
+.vr-fala { height: 400px; }
+
+.acc + .cel-mais { margin-top: -8px; }
+/* Perguntas: foto mais baixa, para as respostas chegarem antes */
+.duvida .photo { aspect-ratio: 1.02; }
+
+/* Landing */
+.calc-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
+.calc-fields .field label { white-space: nowrap; }
+.scenes { padding-bottom: 64px; }
+.about-cols, .steps { gap: 0; margin-top: 32px; }
+.kinds, .vs { margin-top: 32px; }
+.about-col, .steps li { padding: 8px 0; }
+.steps li:last-child, .about-col:last-child { border-bottom: 1px solid var(--ink); }
+.steps li::before { display: none; }
+.about-col h3.cel-titulo, .steps h3.cel-titulo, .not-list h3.cel-titulo { margin: 0; }
+.about-col p, .steps p, .not-list p { padding-bottom: 16px; }
+.not-list li, .answers div { padding: 6px 0; }
+.answers dt { font-size: 1.2rem; }
+.answers dd { margin: 0; padding-bottom: 16px; }
+
+/* Demonstração */
+.contracts { padding: 4px 12px; scroll-padding-inline: 12px; }
+.contracts > :only-child { flex-basis: 100%; }
+.d-head { margin-bottom: 18px; }
+.parc tr:not(.is-aberta) > .cel-det { display: none !important; }
+.parc td.cel-ver { padding: 0; }
+.parc td.cel-ver::before { content: none; }
+.cel-ver .cel-b { min-height: 44px; font-weight: 600; }
+
+/* Rodapé */
+.foot-redes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.foot-redes :is(a, li > span) { height: 100%; grid-template-columns: 1fr; justify-items: center; align-content: center; padding: 14px 4px; border-radius: 18px; text-align: center; }
+.foot-redes svg { grid-row: auto; margin-bottom: 8px; }
+.foot-redes small { grid-column: 1; font-size: .75rem; letter-spacing: -.01em; }
+.foot-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.foot-cols > nav { border-top: 1px solid var(--line); }
+.foot-cols > nav:nth-of-type(2) { border-bottom: 1px solid var(--line); }
+.foot-cols > nav ul { padding-bottom: 14px; }
+.foot-cols > nav a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+.foot-contact { margin-top: 32px; }
+.foot-wordmark { font-size: min(22.6vw, 330px, 24.2cqw); }
+.foot-wrap { container-type: inline-size; }
+@media (max-width: 359px) { .foot-redes { grid-template-columns: minmax(0, 1fr); } .foot-redes :is(a, li > span) { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cel-item > *, .cel-extra { animation: none !important; } .cel-b::after { transition: none; } }
