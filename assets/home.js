@@ -11,7 +11,7 @@
 
     // Entrada do topo, uma vez só
     gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .fromTo('.reveal-hero', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.1);
+      .fromTo('.reveal-hero', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, root.classList.contains('abrindo') ? 1.7 : 0.1); // espera a abertura
 
     // Revelações ao rolar, uma vez, com pouco deslocamento
     // Em lotes: cards da mesma fileira entram um depois do outro

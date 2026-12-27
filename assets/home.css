@@ -65,7 +65,6 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.15; letter-spacing: -
 .duo-photo, .duo-phone { align-items: center; }
 .photo { margin: 0; overflow: hidden; border-radius: 28px; aspect-ratio: 4 / 3; background: #dfe3d9; }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-#antecipar .photo { aspect-ratio: 1; align-self: start; }
 .sheet { margin-top: clamp(40px, 5vw, 64px); padding: clamp(20px, 4vw, 60px); border-radius: 32px; background: #fff; }
 
 /* Listas que abrem */
@@ -79,31 +78,6 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.15; letter-spacing: -
 .acc details p { padding: 0 40px 22px 0; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) { .acc details[open] p { animation: abre .24s var(--ease); } }
 @keyframes abre { from { opacity: 0; transform: translateY(-4px); } }
-
-/* Celular com folhas em leque */
-.fan { position: relative; height: 620px; display: grid; place-items: center; }
-.fan > i, .phone { width: 282px; height: 570px; border-radius: 44px; }
-.fan > i { position: absolute; left: calc(50% - 141px); top: 25px; background: linear-gradient(160deg, rgb(169 223 99 / .55), rgb(169 223 99 / .14)); border: 1px solid rgb(120 175 55 / .35); transform-origin: 50% 100%; }
-.fan > i:nth-child(1) { transform: translateX(-34%) rotate(-32deg) scale(.86); }
-.fan > i:nth-child(2) { transform: translateX(-26%) rotate(-24deg) scale(.89); }
-.fan > i:nth-child(3) { transform: translateX(-17%) rotate(-16deg) scale(.92); }
-.fan > i:nth-child(4) { transform: translateX(-8%) rotate(-8deg) scale(.95); }
-.fan > i:nth-child(5) { transform: rotate(0); }
-.phone { position: relative; transform: translateX(12%) rotate(5deg); padding: 30px 18px 18px; background: #fff; border: 8px solid var(--ink); font-size: .84rem; line-height: 1.35; box-shadow: 0 30px 50px -30px rgb(14 15 12 / .5); display: flex; flex-direction: column; }
-.phone small { display: block; font-size: .74rem; color: var(--muted); }
-.ph-top { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; }
-.ph-top b, .ph-h { font-weight: 600; }
-.ph-top span { padding: 2px 10px; border-radius: 99px; background: var(--soft); font-size: .8rem; }
-.ph-main { margin-top: 16px; padding: 18px 16px; border-radius: 18px; background: var(--ink); color: #fff; }
-.ph-main small { color: #b9b9b1; }
-.ph-main strong { display: block; margin: 4px 0 14px; font-size: 1.75rem; font-weight: 500; letter-spacing: -0.03em; }
-.ph-bar { height: 7px; margin-bottom: 8px; border-radius: 9px; background: #33332f; overflow: hidden; }
-.ph-bar span { display: block; width: 10.5%; height: 100%; background: var(--lime); }
-.ph-h { margin-top: 20px; }
-.phone ul { list-style: none; margin: 6px 0 0; padding: 0; }
-.phone li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.phone li b { font-weight: 600; }
-.ph-btn { margin-top: auto; padding: 13px; border-radius: 99px; background: var(--lime); text-align: center; font-weight: 600; }
 
 /* Palavras grandes */
 .big { font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.15; }
@@ -222,8 +196,6 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.15; letter-spacing: -
   .sheet, .evo { border-radius: 24px; }
   .photo { border-radius: 22px; }
   .compare { grid-template-columns: minmax(0, 1fr); }
-  .fan { height: 520px; }
-  .fan > i, .phone { zoom: .86; }
   /* No celular as barras deitam e crescem da esquerda */
   .etapas { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; padding: 36px 22px 36px 0; }
   .etapas li { padding: 18px 20px 18px 22px; border-radius: 0 20px 20px 0; gap: 4px; }
@@ -240,7 +212,6 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.15; letter-spacing: -
   .evo-n, .evo-bar { grid-column: 1 / -1; }
   .evo-v { text-align: left; }
 }
-@media (min-width: 1100px) { .fan { left: 48px; } }
 @media (min-width: 961px) and (max-width: 1240px) { .hero-copy { max-width: 38%; } .hero h1 { font-size: 2.9rem; } }
 @media (max-width: 960px) { .section { overflow-x: clip; } }
 @media (max-width: 360px) { .tabs [role="tab"] { font-size: .84rem; } h2 { font-size: 1.85rem; } .big { font-size: 2.1rem; } }

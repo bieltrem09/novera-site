@@ -41,12 +41,14 @@
 
 .nv-panel ul { list-style: none; margin: 0; padding: 0; }
 .nv-cat > p { margin: 0; padding: 0 14px 8px; font-size: .88rem; font-weight: 500; color: var(--nv-muted); }
-.nv-panel li a { display: block; padding: 10px 14px; border-radius: 12px; transition: background-color .16s ease; }
+.nv-panel li > :is(a, span) { display: block; margin: 0; padding: 10px 14px; border-radius: 12px; transition: background-color .16s ease; }
 .nv-panel strong { display: block; font-weight: 600; font-size: .98rem; }
 .nv-panel li span { display: block; margin-top: 2px; font-size: .88rem; line-height: 1.4; color: var(--nv-muted); overflow-wrap: anywhere; }
 .nv-panel .nv-com-img { display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; align-content: center; }
 .nv-com-img img { grid-row: 1 / 3; width: 56px; height: 56px; object-fit: cover; border-radius: 12px; background: #e8ece2; }
-.nv-com-img strong { align-self: end; }
+.nv-com-img strong { align-self: end; color: var(--nv-ink); }
+.nv-com-img > i { grid-row: 1 / 3; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--nv-ink); color: #fff; }
+.nv-com-img > i svg { width: 24px; height: 24px; }
 
 @media (hover: hover) and (pointer: fine) {
   .nv-link:hover, .nv-panel li a:hover { background: #eaeee4; }
@@ -62,6 +64,7 @@
     opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: 80px 0;
     transition: opacity .16s var(--nv-ease), transform .16s var(--nv-ease), visibility 0s .16s;
   }
+  .nv-panel-redes { width: 290px; grid-template-columns: 1fr; }
   .nv-cat { padding: 0 10px 0 0; }
   .nv-cat + .nv-cat { padding: 0 0 0 10px; border-left: 1px solid var(--nv-line); }
   .nv-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 18px; } /* ponte para o ponteiro */
@@ -91,7 +94,7 @@
   .nv-link svg { width: 16px; height: 16px; }
   .nv-panel { display: none; padding-bottom: 16px; }
   .nv-item.is-open .nv-panel { display: block; }
-  .nv-panel li a { padding: 10px 0; }
+  .nv-panel li > :is(a, span) { padding: 10px 0; }
   .nv-cat > p { padding: 6px 0 4px; }
   .nv-cat + .nv-cat { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--nv-line); }
 }

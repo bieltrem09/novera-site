@@ -1,0 +1,17 @@
+/* Abertura do site: as três barras do logo sobem, o nome aparece e a cortina se abre em barras.
+   Uma vez por visita. A classe .abrindo é ligada no <head> da página. */
+.abertura { display: none; }
+.abrindo .abertura { position: fixed; inset: 0; z-index: 200; display: block; overflow: hidden; animation: ab-fim 0s 2.4s forwards; }
+.ab-cortina { position: absolute; inset: 0; display: flex; }
+.ab-cortina i { flex: 1; margin-right: -1px; background: #0e0f0c; border-radius: 0 0 clamp(18px, 3vw, 48px) clamp(18px, 3vw, 48px); height: calc(100% + 50px); animation: ab-sobe .85s cubic-bezier(.77, 0, .175, 1) 1.35s both; }
+.ab-cortina i:nth-child(3n+1) { animation-delay: 1.51s; } .ab-cortina i:nth-child(3n+2) { animation-delay: 1.43s; } /* degraus do logo */
+.ab-marca { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 28px); color: #fff; animation: ab-some .3s ease 1.55s both; }
+.ab-marca svg { width: clamp(52px, 6vw, 92px); }
+.ab-marca b { font: 600 clamp(2.8rem, 6.4vw, 6rem)/1 'Instrument', system-ui, sans-serif; letter-spacing: -.045em; animation: ab-nome .6s cubic-bezier(.23, 1, .32, 1) .45s both; }
+.ab-marca rect { transform-box: fill-box; transform-origin: 50% 100%; animation: ab-barra .7s cubic-bezier(.23, 1, .32, 1) .1s both; }
+.ab-marca rect:nth-child(2) { animation-delay: .2s; } .ab-marca rect:nth-child(3) { animation-delay: .3s; }
+@keyframes ab-sobe { to { transform: translateY(-102%); } }
+@keyframes ab-some { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes ab-nome { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes ab-barra { from { opacity: 0; transform: scaleY(.04); } }
+@keyframes ab-fim { to { visibility: hidden; } }

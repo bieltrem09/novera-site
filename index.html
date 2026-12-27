@@ -12,9 +12,22 @@
 <link rel="stylesheet" href="assets/texto.css">
 <link rel="stylesheet" href="assets/footer.css">
 <link rel="stylesheet" href="assets/perfis.css">
+<link rel="stylesheet" href="assets/vera.css">
+<link rel="stylesheet" href="assets/abertura.css">
 <link rel="stylesheet" href="assets/cookies.css">
+<script>
+(function (r) {
+  try {
+    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('novera-abertura')) return;
+    sessionStorage.setItem('novera-abertura', '1');
+    r.classList.add('abrindo');
+    setTimeout(function () { r.classList.remove('abrindo'); }, 2600);
+  } catch (e) {}
+})(document.documentElement);
+</script>
 </head>
 <body class="over">
+<div class="abertura" aria-hidden="true"><div class="ab-cortina"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ab-marca"><svg viewBox="302 302 476 476"><rect x="302" y="531" width="98" height="245" rx="36" fill="#fff"/><rect x="491" y="391" width="98" height="385" rx="36" fill="#a9df63"/><rect x="680" y="304" width="98" height="472" rx="36" fill="#fff"/></svg><b>Novera</b></div></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="nv">
@@ -55,10 +68,10 @@
               </ul>
             </div>
             <div class="nv-cat">
-              <p id="nv-contratos-2">Como a dívida é cobrada</p>
+              <p id="nv-contratos-2">Ver na prática</p>
               <ul aria-labelledby="nv-contratos-2">
-                <li><a href="#sistemas"><strong>SAC ou Price</strong><span>A diferença entre os dois sistemas</span></a></li>
-                <li><a href="#evolucao"><strong>Juros em cada parcela</strong><span>Por que o saldo demora a cair</span></a></li>
+                <li><a href="#painel"><strong>A tela no celular</strong><span>Saldo e próximas parcelas</span></a></li>
+                <li><a href="demo/index.html"><strong>Três contratos de exemplo</strong><span>Imóvel, carro e empréstimo juntos</span></a></li>
               </ul>
             </div>
           </div>
@@ -93,20 +106,22 @@
               </ul>
             </div>
             <div class="nv-cat">
-              <p id="nv-simular-2">Antes de decidir</p>
+              <p id="nv-simular-2">Entenda a conta</p>
               <ul aria-labelledby="nv-simular-2">
-                <li><a href="#antecipar"><strong>Vale a pena antecipar?</strong><span>Quatro pontos para pensar antes</span></a></li>
-                <li><a href="#perguntas"><strong>Perguntas frequentes</strong><span>Dados, valores e acesso</span></a></li>
+                <li><a href="#sistemas"><strong>SAC ou Price</strong><span>A diferença entre os dois sistemas</span></a></li>
+                <li><a href="#evolucao"><strong>Juros em cada parcela</strong><span>Por que o saldo demora a cair</span></a></li>
               </ul>
             </div>
           </div>
         </li>
+        <li class="nv-item"><a class="nv-link" href="#vera">Vera, a IA</a></li>
         <li class="nv-item nv-fim">
           <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-ajuda">Ajuda<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
           <div class="nv-panel" id="nv-ajuda">
             <div class="nv-cat">
-              <p id="nv-ajuda-1">Fale com a gente</p>
+              <p id="nv-ajuda-1">Dúvidas</p>
               <ul aria-labelledby="nv-ajuda-1">
+                <li><a href="#perguntas"><strong>Perguntas frequentes</strong><span>Dados, valores e acesso</span></a></li>
                 <li><a href="mailto:novera.app.contato@gmail.com"><strong>E-mail</strong><span>novera.app.contato@gmail.com</span></a></li>
                 <li><a href="tel:+5519982088364"><strong>Telefone</strong><span>(19) 98208-8364</span></a></li>
               </ul>
@@ -116,6 +131,19 @@
               <ul aria-labelledby="nv-ajuda-2">
                 <li><a href="#dados"><strong>Seus dados</strong><span>O que pedimos e o que nunca pedimos</span></a></li>
                 <li><a href="cookies/index.html"><strong>Cookies</strong><span>O que fica guardado no navegador</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nv-item nv-fim">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-redes">Redes<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel nv-panel-redes" id="nv-redes">
+            <div class="nv-cat">
+              <p id="nv-redes-1">Siga a Novera</p>
+              <ul aria-labelledby="nv-redes-1">
+                <li><span class="nv-com-img" data-rede="instagram"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i><strong>Instagram</strong><span>Em breve</span></span></li>
+                <li><span class="nv-com-img" data-rede="tiktok"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i><strong>TikTok</strong><span>Em breve</span></span></li>
+                <li><span class="nv-com-img" data-rede="youtube"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i><strong>YouTube</strong><span>Em breve</span></span></li>
               </ul>
             </div>
           </div>
@@ -211,21 +239,28 @@
           </div>
         </li>
       </ul>
-      <p class="note perfis-nota">Exemplos estimados na tabela Price. As pessoas das fotos são modelos, não clientes. Fotos do Unsplash: <a href="https://unsplash.com/photos/a-man-and-a-woman-sitting-on-the-floor-in-front-of-moving-boxes-4_gR8nkzeuQ">Vitaly Gariev</a>, <a href="https://unsplash.com/photos/man-in-black-and-white-plaid-dress-shirt-wearing-black-sunglasses-driving-car-lFQip5vfIA0">Athul Krishna</a>, <a href="https://unsplash.com/photos/man-reading-a-document-in-a-kitchen-8BuTwOlhLr0">Vitaly Gariev</a> e <a href="https://unsplash.com/photos/a-person-playing-a-musical-instrument-Hb4MfbppIRo">Centre for Ageing Better</a>.</p>
+      <p class="note perfis-nota">Exemplos estimados na tabela Price. As pessoas das fotos são modelos, não clientes. Fotos do Unsplash: <a href="https://unsplash.com/photos/a-man-and-a-woman-sitting-on-the-floor-in-front-of-moving-boxes-4_gR8nkzeuQ">Vitaly Gariev</a>, <a href="https://unsplash.com/photos/man-in-black-and-white-plaid-dress-shirt-wearing-black-sunglasses-driving-car-lFQip5vfIA0">Athul Krishna</a>, <a href="https://unsplash.com/photos/man-reading-a-document-in-a-kitchen-8BuTwOlhLr0">Vitaly Gariev</a>, <a href="https://unsplash.com/photos/woman-talking-on-phone-while-working-on-laptop-at-desk-vbd1ONgbZlY">Vitaly Gariev</a> e <a href="https://unsplash.com/photos/a-person-playing-a-musical-instrument-Hb4MfbppIRo">Centre for Ageing Better</a>.</p>
     </div>
   </section>
 
   <section class="section flush" id="painel" aria-labelledby="painel-titulo">
     <div class="wrap duo duo-phone">
-      <div class="fan" role="img" aria-label="Tela de exemplo da Novera: saldo devedor de R$ 286.222, 38 de 360 parcelas pagas e as próximas parcelas">
-        <i></i><i></i><i></i><i></i><i></i>
-        <div class="phone" aria-hidden="true">
-          <div class="ph-top"><b>Seus contratos</b><span>3</span></div>
-          <div class="ph-main"><small>Apartamento, saldo devedor</small><strong class="num" data-conta="286222">R$ 286.222</strong><div class="ph-bar"><span></span></div><small>38 de 360 parcelas pagas</small></div>
-          <p class="ph-h">Próximas parcelas</p>
-          <ul><li><span>Carro<small>Parcela 18</small></span><b class="num">R$ 2.071</b></li><li><span>Apartamento<small>Parcela 39</small></span><b class="num">R$ 3.280</b></li><li><span>Empréstimo<small>Parcela 10</small></span><b class="num">R$ 1.059</b></li></ul>
-          <p class="ph-btn">Simular antecipação</p>
+      <div class="mao">
+        <img src="assets/img/celular.webp" width="1350" height="1840" loading="lazy" alt="Mão segurando um celular com a Novera aberta: saldo devedor de R$ 286.222 e as próximas parcelas">
+        <div class="tela" aria-hidden="true">
+          <div class="app">
+            <div class="ap-hora"><b>9:41</b><span><svg viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
+            <div class="ap-topo"><b>Seus contratos</b><span>3</span></div>
+            <div class="ap-saldo"><small>Apartamento, saldo devedor</small><strong class="num" data-conta="286222">R$ 286.222</strong><div class="ap-barra"><span></span></div><small>38 de 360 parcelas pagas</small></div>
+            <p class="ap-h">Próximas parcelas</p>
+            <ul><li><i><svg viewBox="0 0 24 24"><path d="M4 16v-3l2-5h12l2 5v3M4 16h16M7 16v2M17 16v2M4 13h16"/></svg></i><span>Carro<small>Parcela 18</small></span><b class="num">R$ 2.071</b></li><li><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5"/></svg></i><span>Apartamento<small>Parcela 39</small></span><b class="num">R$ 3.280</b></li><li><i><svg viewBox="0 0 24 24"><path d="M4 7h16v11H4zM4 11h16M8 15h3"/></svg></i><span>Empréstimo<small>Parcela 10</small></span><b class="num">R$ 1.059</b></li></ul>
+            <p class="ap-vera"><i><svg viewBox="302 302 476 476"><rect x="302" y="531" width="98" height="245" rx="36" fill="#fff"/><rect x="491" y="391" width="98" height="385" rx="36" fill="#a9df63"/><rect x="680" y="304" width="98" height="472" rx="36" fill="#fff"/></svg></i><span>Pergunte à Vera</span></p>
+            <p class="ap-btn">Simular antecipação</p>
+          </div>
+          <div class="abre"><svg viewBox="302 302 476 476"><rect x="302" y="531" width="98" height="245" rx="36" fill="#fff"/><rect x="491" y="391" width="98" height="385" rx="36" fill="#a9df63"/><rect x="680" y="304" width="98" height="472" rx="36" fill="#fff"/></svg><b>Novera</b></div>
+          <i class="ilha"></i>
         </div>
+        <button class="mao-de-novo" type="button">Ver a abertura de novo</button>
       </div>
       <div>
         <h2 id="painel-titulo" class="reveal">Sua dívida inteira, numa tela só</h2>
@@ -237,6 +272,7 @@
   </section>
 
   <section class="section words" aria-labelledby="words-titulo">
+  <div class="borda borda-cima" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wrap center">
       <h2 id="words-titulo" class="big">
         <span class="word"><i class="w1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6M12 20V10M19 20V4"/></svg></i>Menos juros,</span>
@@ -245,6 +281,7 @@
       </h2>
       <p class="lead reveal">Num apartamento de R$ 320.000 pela SAC, a 10,5% ao ano, pagar R$ 300 a mais por mês a partir da parcela 39 elimina 81 parcelas e R$ 97.154 em juros. É uma estimativa, sem seguros, tarifas nem TR.</p>
     </div>
+  <div class="borda borda-baixo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </section>
 
   <section class="section" aria-labelledby="calma-titulo">
@@ -405,20 +442,37 @@
     </div>
   </section>
 
-  <section class="section" id="antecipar" aria-labelledby="ant-titulo">
-    <div class="wrap duo duo-photo">
-      <figure class="photo reveal"><img src="assets/img/pessoa-cafe.webp" width="1200" height="1500" loading="lazy" alt="Mulher sorrindo, segurando uma xícara de café em frente a uma parede clara"></figure>
-      <div>
-        <h2 id="ant-titulo" class="reveal">Vale a pena antecipar?</h2>
-        <p class="lead reveal">Pagar antes pode economizar bastante juro, mas o melhor momento depende do contrato e da sua vida financeira. Confira quatro pontos.</p>
-      <div class="acc reveal">
-        <details><summary>Prazo ou parcela<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><p>Ao amortizar, em geral você escolhe entre encurtar o prazo e diminuir a parcela. Reduzir o prazo costuma cortar mais juros. Reduzir a parcela alivia o mês.</p></details>
-        <details><summary>Desconto dos juros<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><p>O Código de Defesa do Consumidor garante a redução proporcional dos juros quando você quita ou antecipa parcelas. Peça o cálculo por escrito.</p></details>
-        <details><summary>Sua reserva<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><p>O dinheiro usado para abater a dívida não volta. Antes, veja se sobra o suficiente para alguns meses de despesas e imprevistos.</p></details>
-        <details><summary>A dívida mais cara primeiro<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><p>Com mais de um contrato, compare as taxas. O mesmo valor extra costuma render mais onde o juro é maior.</p></details>
-      </div>
+  <section class="section vera" id="vera" aria-labelledby="vera-titulo">
+  <div class="borda borda-cima" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <p class="vr-nome" aria-hidden="true"><span class="vr-no">No</span><span class="vr-vera">vera</span></p>
+      <div class="vr-duo">
+        <div class="vr-texto">
+          <h2 id="vera-titulo">Conheça a Vera, a inteligência artificial da Novera</h2>
+          <p class="lead reveal">O nome dela já estava no nosso. Você pergunta do seu jeito, e a Vera responde com a conta do seu contrato, sem palavra difícil.</p>
+          <ul class="vr-faz reveal">
+            <li><strong>Explica</strong><span>Mostra para onde vai cada parte da sua parcela.</span></li>
+            <li><strong>Compara</strong><span>Coloca os contratos lado a lado e aponta o juro mais alto.</span></li>
+            <li><strong>Simula</strong><span>Calcula quanto tempo e juro saem ao pagar mais.</span></li>
+          </ul>
+          <p class="vr-aviso">A Vera está em desenvolvimento. Esta conversa é um exemplo pronto, com números fictícios. Ela informa, mas a decisão é sua.</p>
+        </div>
+        <div class="vr-chat reveal">
+          <div class="vr-topo"><span class="vr-marca" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Vera</strong><span>Conversa de exemplo</span></div></div>
+          <div class="vr-fala" role="log" aria-live="polite" aria-label="Conversa com a Vera" tabindex="0">
+            <div class="vr-msg">Oi, eu sou a Vera. Escolha uma pergunta e eu mostro a conta.</div>
+            <div class="vr-msg vr-eu">Por que meu saldo quase não cai?</div>
+            <div class="vr-msg"><p>Porque, no começo, a maior parte da parcela é juro. Veja a parcela 39 do seu apartamento, de R$ 3.280:</p><div class="vr-conta"><div class="vr-barra"><span style="flex:73"></span><span style="flex:27"></span></div><dl><div><dt>Juros</dt><dd class="num">R$ 2.391</dd></div><div><dt>Abate da dívida</dt><dd class="num">R$ 889</dd></div></dl></div><p>Só os R$ 889 diminuem o que você deve. Essa parte é igual todo mês na SAC, e os juros caem aos poucos.</p></div>
+          </div>
+          <div class="vr-perg" aria-label="Perguntas de exemplo" role="group"><button type="button" data-p="antecipar">Vale a pena antecipar?</button><button type="button" data-p="primeiro">Qual dívida pagar primeiro?</button><button type="button" data-p="extra">E se eu pagar R$ 300 a mais?</button><button type="button" data-p="saldo">Por que meu saldo quase não cai?</button></div>
+        </div>
       </div>
     </div>
+    <template data-r="antecipar"><p>Depende de quatro coisas. Pense nelas antes de decidir:</p><ul><li>Reduzir o prazo costuma cortar mais juros do que reduzir a parcela.</li><li>Por lei, os juros diminuem na proporção do que você antecipa.</li><li>O dinheiro não volta. Mantenha uma reserva para imprevistos.</li><li>Com mais de uma dívida, compare as taxas.</li></ul><p>Quer ver com números? Pergunte sobre R$ 300 a mais.</p></template>
+    <template data-r="primeiro"><p>Em geral, um valor extra rende mais onde o juro é maior. Nos seus três contratos, a ordem é esta:</p><div class="vr-conta"><dl><div><dt>Empréstimo</dt><dd class="num">42% ao ano</dd></div><div><dt>Carro</dt><dd class="num">22% ao ano</dd></div><div><dt>Apartamento</dt><dd class="num">10,5% ao ano</dd></div></dl></div><p>Antes de tudo, confira se há parcela atrasada: multa e juros de atraso pesam mais.</p></template>
+    <template data-r="extra"><p>No apartamento, a partir da parcela 39, R$ 300 a mais por mês mudam bastante o fim do contrato:</p><div class="vr-conta"><dl><div><dt>Parcelas a menos</dt><dd class="num">81</dd></div><div><dt>Juros a menos</dt><dd class="num">R$ 97.154</dd></div></dl></div><p>É uma estimativa, sem seguros, tarifas nem TR.</p></template>
+    <template data-r="saldo"><p>Porque, no começo, a maior parte da parcela é juro. Veja a parcela 39 do seu apartamento, de R$ 3.280:</p><div class="vr-conta"><div class="vr-barra"><span style="flex:73"></span><span style="flex:27"></span></div><dl><div><dt>Juros</dt><dd class="num">R$ 2.391</dd></div><div><dt>Abate da dívida</dt><dd class="num">R$ 889</dd></div></dl></div><p>Só os R$ 889 diminuem o que você deve. Essa parte é igual todo mês na SAC, e os juros caem aos poucos.</p></template>
+  <div class="borda borda-baixo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </section>
 
   <section class="section soft" id="dados" aria-labelledby="dados-titulo">
@@ -439,7 +493,10 @@
 
   <section class="section" id="perguntas" aria-labelledby="perg-titulo">
     <div class="wrap duo">
-      <h2 id="perg-titulo" class="reveal">Perguntas frequentes</h2>
+      <div class="duvida">
+        <h2 id="perg-titulo" class="reveal">Perguntas frequentes</h2>
+        <figure class="photo reveal"><img src="assets/img/duvida.webp" width="1400" height="1085" loading="lazy" alt="Mulher sorrindo ao telefone, com o notebook aberto na mesa da sala"><figcaption><strong>Não achou sua resposta?</strong><span>Escreva para a gente, em português simples.</span><a class="btn btn-lime btn-sm" href="mailto:novera.app.contato@gmail.com">Mandar e-mail</a></figcaption></figure>
+      </div>
       <div class="acc reveal">
         <details><summary>A Novera já está disponível?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><p>Ainda não. Estamos construindo o produto. Entrar na lista de acesso antecipado não garante uma data.</p></details>
         <details><summary>O que preciso ter em mãos para cadastrar um contrato?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><p>Valor financiado, taxa de juros, prazo total, sistema de amortização e quantas parcelas já foram pagas. Essas informações ficam no contrato, no carnê ou no extrato do financiamento.</p></details>
@@ -482,6 +539,7 @@
         <div class="foot-brand-row"><svg viewBox="302 302 476 476" aria-hidden="true"><rect x="302" y="531" width="98" height="245" rx="36" fill="#fff"/><rect x="491" y="391" width="98" height="385" rx="36" fill="#a9df63"/><rect x="680" y="304" width="98" height="472" rx="36" fill="#fff"/></svg>Novera</div>
         <p>Software para acompanhar financiamentos de imóvel, veículo e empréstimo. Mostra quanto você ainda deve, quanto é juro e o que muda se pagar antes.</p>
         <a class="btn btn-lime btn-sm" href="lp/index.html">Quero acesso antecipado</a>
+        <ul class="foot-redes" aria-label="Redes sociais"><li><span data-rede="instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><b>Instagram</b><small>Em breve</small></span></li><li><span data-rede="tiktok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><b>TikTok</b><small>Em breve</small></span></li><li><span data-rede="youtube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b>YouTube</b><small>Em breve</small></span></li></ul>
       </div>
       <div class="foot-cols">
         <nav aria-label="Produto">
@@ -499,7 +557,7 @@
           <ul>
             <li><a href="#evolucao">Juros em cada parcela</a></li>
             <li><a href="#sistemas">SAC ou Price</a></li>
-            <li><a href="#antecipar">Antes de antecipar</a></li>
+            <li><a href="#vera">Vera, a IA da Novera</a></li>
             <li><a href="#dados">Seus dados</a></li>
             <li><a href="#perguntas">Perguntas frequentes</a></li>
           </ul>
@@ -529,6 +587,8 @@
 <script src="assets/home.js"></script>
 <script src="assets/contato.js"></script>
 <script src="assets/perfis.js"></script>
+<script src="assets/vera.js"></script>
+<script src="assets/abertura.js"></script>
 <script src="assets/nav.js"></script>
 <script src="assets/cookies.js"></script>
 <script src="assets/cards.js"></script>

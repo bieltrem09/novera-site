@@ -27,7 +27,3 @@
   .panel:hover, .kind:hover { translate: none; }
   .scene:hover img { scale: none; }
 }
-
-/* Folhas do celular: abrem em leque uma vez */
-.cards-on .fan > i { transition: transform .8s cubic-bezier(.23, 1, .32, 1) .1s; }
-.cards-on .fan:not(.is-in) > i { transform: translateX(0) rotate(0) scale(.97); }

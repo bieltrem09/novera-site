@@ -47,7 +47,7 @@
       opcoes[atual].classList.add('is-on');
       if (atual) setTimeout(passo, 1500);
     };
-    setTimeout(passo, 1900);
+    setTimeout(passo, document.documentElement.classList.contains('abrindo') ? 3600 : 1900);
   }
 
   // Saldo do celular: conta até o valor quando aparece
