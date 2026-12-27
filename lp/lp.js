@@ -1,8 +1,8 @@
 /* Lista de espera no Supabase (tabela e função em banco/001_lista_de_espera.sql).
    A chave é a publicável, feita para ficar no site: ela só permite entrar na lista, nunca ler.
    Endereço vazio = modo de demonstração: nada é enviado nem guardado. */
-const FORM_ENDPOINT = '';
-const FORM_CHAVE = '';
+const FORM_ENDPOINT = 'https://jsppbzovidufqgjeznwm.supabase.co/rest/v1/rpc/entrar_na_lista';
+const FORM_CHAVE = 'sb_publishable_qf6FjeRNLB11n5Clfajtcw_VsbIt3dv';
 const POLITICA = '2026-12-27'; // versão da política de privacidade aceita no formulário
 
 (function () {
