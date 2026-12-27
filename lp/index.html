@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/cards.css">
 <link rel="stylesheet" href="../assets/texto.css">
 <link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="../assets/cookies.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -22,50 +23,102 @@
       <ul class="nv-list">
         <li class="nv-item">
           <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-produto">Produto<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-          <div class="nv-panel nv-panel-wide" id="nv-produto">
-            <ul>
-              <li><a href="../index.html#o-que-e"><strong>O que é a Novera</strong><span>Para quem serve e o que resolve</span></a></li>
-              <li><a href="../index.html#painel"><strong>O painel do contrato</strong><span>Saldo, parcelas e juros em uma tela</span></a></li>
-              <li><a href="../index.html#como-funciona"><strong>Como funciona</strong><span>Do cadastro à simulação, em quatro passos</span></a></li>
-              <li><a href="../index.html#acesso-antecipado"><strong>Lançamento</strong><span>As etapas até a Novera abrir</span></a></li>
-            </ul>
-            <a class="nv-card" href="../demo/index.html"><img src="../assets/img/pessoa-celular.webp" width="1200" height="1500" loading="lazy" alt=""><span><strong>Testar a demonstração</strong>Com dados fictícios, sem cadastro</span></a>
+          <div class="nv-panel" id="nv-produto">
+            <div class="nv-cat">
+              <p id="nv-produto-1">A Novera</p>
+              <ul aria-labelledby="nv-produto-1">
+                <li><a href="../index.html#o-que-e"><strong>O que é</strong><span>Para quem serve e o que resolve</span></a></li>
+                <li><a href="../index.html#painel"><strong>O painel do contrato</strong><span>Saldo, parcelas e juros em uma tela</span></a></li>
+                <li><a href="../index.html#como-funciona"><strong>Como funciona</strong><span>Do cadastro à simulação</span></a></li>
+              </ul>
+            </div>
+            <div class="nv-cat">
+              <p id="nv-produto-2">Acesso</p>
+              <ul aria-labelledby="nv-produto-2">
+                <li><a href="../demo/index.html"><strong>Demonstração</strong><span>Dados fictícios, sem cadastro</span></a></li>
+                <li><a href="../index.html#acesso-antecipado"><strong>Lançamento</strong><span>As etapas até a Novera abrir</span></a></li>
+                <li><a href="#acesso"><strong>Entrar na lista</strong><span>Aviso por e-mail quando abrir</span></a></li>
+              </ul>
+            </div>
           </div>
         </li>
         <li class="nv-item">
           <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-contratos">Contratos<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-          <div class="nv-panel nv-panel-tipos" id="nv-contratos">
-            <ul>
-              <li><a href="../index.html#tab-imovel"><img src="../assets/img/ilus-imovel.webp" width="1200" height="900" loading="lazy" alt=""><strong>Imóvel</strong><span>Prazos longos, até mais de 30 anos</span></a></li>
-              <li><a href="../index.html#tab-veiculo"><img src="../assets/img/ilus-veiculo.webp" width="1200" height="900" loading="lazy" alt=""><strong>Veículo</strong><span>Carro ou moto, de 12 a 60 meses</span></a></li>
-              <li><a href="../index.html#tab-emprestimo"><img src="../assets/img/ilus-emprestimo.webp" width="1200" height="900" loading="lazy" alt=""><strong>Empréstimo</strong><span>Pessoal, consignado ou com garantia</span></a></li>
-            </ul>
+          <div class="nv-panel" id="nv-contratos">
+            <div class="nv-cat">
+              <p id="nv-contratos-1">Tipos de contrato</p>
+              <ul aria-labelledby="nv-contratos-1">
+                <li><a class="nv-com-img" href="../index.html#tab-imovel"><img src="../assets/img/ilus-imovel.webp" width="112" height="112" loading="lazy" alt=""><strong>Imóvel</strong><span>Prazos que passam de 30 anos</span></a></li>
+                <li><a class="nv-com-img" href="../index.html#tab-veiculo"><img src="../assets/img/ilus-veiculo.webp" width="112" height="112" loading="lazy" alt=""><strong>Veículo</strong><span>Carro ou moto, de 12 a 60 meses</span></a></li>
+                <li><a class="nv-com-img" href="../index.html#tab-emprestimo"><img src="../assets/img/ilus-emprestimo.webp" width="112" height="112" loading="lazy" alt=""><strong>Empréstimo</strong><span>Pessoal, consignado ou com garantia</span></a></li>
+              </ul>
+            </div>
+            <div class="nv-cat">
+              <p id="nv-contratos-2">Como a dívida é cobrada</p>
+              <ul aria-labelledby="nv-contratos-2">
+                <li><a href="../index.html#sistemas"><strong>SAC ou Price</strong><span>A diferença entre os dois sistemas</span></a></li>
+                <li><a href="../index.html#evolucao"><strong>Juros em cada parcela</strong><span>Por que o saldo demora a cair</span></a></li>
+              </ul>
+            </div>
           </div>
         </li>
         <li class="nv-item">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-perfis">Perfis<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel" id="nv-perfis">
+            <div class="nv-cat">
+              <p id="nv-perfis-1">Quem financiou</p>
+              <ul aria-labelledby="nv-perfis-1">
+                <li><a class="nv-com-img" href="../index.html#perfil-casa"><img src="../assets/img/perfil-casa-p.webp" width="112" height="112" loading="lazy" alt=""><strong>Casa nova</strong><span>Muitos anos de parcela pela frente</span></a></li>
+                <li><a class="nv-com-img" href="../index.html#perfil-carro"><img src="../assets/img/perfil-carro-p.webp" width="112" height="112" loading="lazy" alt=""><strong>Carro a prazo</strong><span>Quer trocar ou vender antes do fim</span></a></li>
+              </ul>
+            </div>
+            <div class="nv-cat">
+              <p id="nv-perfis-2">Quem precisa organizar</p>
+              <ul aria-labelledby="nv-perfis-2">
+                <li><a class="nv-com-img" href="../index.html#perfil-dividas"><img src="../assets/img/perfil-dividas-p.webp" width="112" height="112" loading="lazy" alt=""><strong>Várias dívidas</strong><span>Vencimentos em dias diferentes</span></a></li>
+                <li><a class="nv-com-img" href="../index.html#perfil-negocio"><img src="../assets/img/perfil-negocio-p.webp" width="112" height="112" loading="lazy" alt=""><strong>Negócio próprio</strong><span>Renda que muda todo mês</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nv-item nv-fim">
           <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-simular">Simular<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-          <div class="nv-panel nv-panel-wide" id="nv-simular">
-            <ul>
-              <li><a href="#calc"><strong>Calculadora de antecipação</strong><span>Veja meses e juros a menos pagando mais</span></a></li>
-              <li><a href="../demo/index.html"><strong>Demonstração completa</strong><span>Adicione contratos e marque parcelas</span></a></li>
-              <li><a href="../index.html#antecipar"><strong>Vale a pena antecipar?</strong><span>Quatro pontos antes de decidir</span></a></li>
-            </ul>
-            <a class="nv-conta" href="#calc"><span>R$ 300 a mais por mês</span><strong>6 anos e 2 meses a menos</strong><span>Dívida de R$ 200.000, 240 meses, 10,5% ao ano. Estimativa.</span></a>
+          <div class="nv-panel" id="nv-simular">
+            <div class="nv-cat">
+              <p id="nv-simular-1">Ferramentas</p>
+              <ul aria-labelledby="nv-simular-1">
+                <li><a href="#calc"><strong>Calculadora de antecipação</strong><span>Meses e juros a menos pagando mais</span></a></li>
+                <li><a href="../demo/index.html"><strong>Demonstração completa</strong><span>Adicione contratos e marque parcelas</span></a></li>
+              </ul>
+            </div>
+            <div class="nv-cat">
+              <p id="nv-simular-2">Antes de decidir</p>
+              <ul aria-labelledby="nv-simular-2">
+                <li><a href="../index.html#antecipar"><strong>Vale a pena antecipar?</strong><span>Quatro pontos para pensar antes</span></a></li>
+                <li><a href="../index.html#perguntas"><strong>Perguntas frequentes</strong><span>Dados, valores e acesso</span></a></li>
+              </ul>
+            </div>
           </div>
         </li>
-        <li class="nv-item">
-          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-entender">Entender<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-          <div class="nv-panel" id="nv-entender">
-            <ul>
-              <li><a href="../index.html#evolucao"><strong>Por que a dívida demora a cair</strong><span>Quanto de cada parcela é juro</span></a></li>
-              <li><a href="../index.html#sistemas"><strong>SAC ou Price</strong><span>A diferença entre os dois sistemas</span></a></li>
-              <li><a href="../index.html#perguntas"><strong>Perguntas frequentes</strong><span>Dúvidas sobre dados, valores e acesso</span></a></li>
-            </ul>
+        <li class="nv-item nv-fim">
+          <button class="nv-link" type="button" aria-expanded="false" aria-controls="nv-ajuda">Ajuda<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nv-panel" id="nv-ajuda">
+            <div class="nv-cat">
+              <p id="nv-ajuda-1">Fale com a gente</p>
+              <ul aria-labelledby="nv-ajuda-1">
+                <li><a href="mailto:novera.app.contato@gmail.com"><strong>E-mail</strong><span>novera.app.contato@gmail.com</span></a></li>
+                <li><a href="tel:+5519982088364"><strong>Telefone</strong><span>(19) 98208-8364</span></a></li>
+              </ul>
+            </div>
+            <div class="nv-cat">
+              <p id="nv-ajuda-2">Privacidade</p>
+              <ul aria-labelledby="nv-ajuda-2">
+                <li><a href="../index.html#dados"><strong>Seus dados</strong><span>O que pedimos e o que nunca pedimos</span></a></li>
+                <li><a href="../cookies/index.html"><strong>Cookies</strong><span>O que fica guardado no navegador</span></a></li>
+              </ul>
+            </div>
           </div>
         </li>
-        <li class="nv-item"><a class="nv-link" href="../index.html#dados">Seus dados</a></li>
-        <li class="nv-item"><a class="nv-link" href="#contato">Contato</a></li>
-        <li class="nv-item nv-only-mobile"><a class="nv-link" href="#acesso">Entrar na lista</a></li>
       </ul>
     </nav>
     <a class="nv-btn" href="#acesso">Acesso antecipado</a>
@@ -405,7 +458,7 @@
     <div class="foot-legal">
       <p>A Novera não é banco, não concede crédito e não dá consultoria financeira. Os cálculos são estimativas e não incluem seguros, tarifas nem correção por TR. O valor oficial é o da instituição credora.</p>
       <p>© <span data-year>2026</span> Novera.</p>
-      <a href="#conteudo">Voltar ao topo</a>
+      <div class="foot-acoes"><a href="../cookies/index.html" data-cookies>Preferências de cookies</a><a href="#conteudo">Voltar ao topo</a></div>
     </div>
   </div>
 </footer>
@@ -418,6 +471,7 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/contato.js"></script>
 <script src="../assets/nav.js"></script>
+<script src="../assets/cookies.js"></script>
 <script src="../assets/cards.js"></script>
 <script src="../assets/footer.js"></script>
 </body>

@@ -103,6 +103,7 @@
 .foot-legal { display: grid; justify-items: center; gap: 10px; margin: 24px 0 0; padding-bottom: 32px; text-align: center; font-size: .9rem; color: var(--muted); }
 .foot-legal p { margin: 0; max-width: 54em; text-wrap: balance; }
 .foot-legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.foot-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
 .foot-legal a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Responsivo */

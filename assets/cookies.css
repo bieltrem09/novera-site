@@ -1,0 +1,51 @@
+/* Aviso e preferências de cookies, iguais em todas as páginas. */
+.ck, .ck-dialogo { --ck-ink: #0e0f0c; --ck-muted: #5a6054; --ck-line: #dfe3d9; --ck-ease: cubic-bezier(.23, 1, .32, 1); color: var(--ck-ink); font: 400 1rem/1.5 'Instrument', system-ui, sans-serif; }
+.ck { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; width: min(1120px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; gap: 20px 40px; padding: 20px 20px 20px 28px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--ck-line), 0 24px 60px -20px rgb(14 15 12 / .45); transition: opacity .3s var(--ck-ease), transform .3s var(--ck-ease); }
+.ck.is-fora { opacity: 0; transform: translateY(24px); }
+.ck p { flex: 1; margin: 0; font-size: .96rem; max-width: 64em; text-wrap: pretty; }
+.ck a, .ck-dialogo a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.ck-acoes { flex: none; display: flex; gap: 8px; }
+.ck-b { min-height: 48px; padding: 0 22px; border: 1px solid var(--ck-ink); border-radius: 999px; background: #fff; color: var(--ck-ink); font: 600 .96rem/1 'Instrument', system-ui, sans-serif; cursor: pointer; transition: background-color .2s ease, transform .16s var(--ck-ease); }
+.ck-b:active { transform: scale(.97); }
+.ck-b.is-texto { border-color: transparent; padding: 0 14px; }
+.ck-b.is-verde { border-color: #a9df63; background: #a9df63; }
+.ck :focus-visible, .ck-dialogo :focus-visible { outline: 2px solid var(--ck-ink); outline-offset: 2px; }
+
+dialog.ck-dialogo { width: min(520px, 100% - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 28px; border: 0; border-radius: 28px; background: #fff; overflow-y: auto; }
+dialog.ck-dialogo::backdrop { background: rgb(14 15 12 / .55); }
+.ck-dialogo h2 { margin: 0; max-width: none; font: 500 1.6rem/1.15 'Instrument', system-ui, sans-serif; letter-spacing: -.03em; }
+.ck-dialogo p { margin: 10px 0 0; color: var(--ck-muted); }
+.ck-op { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--ck-line); }
+.ck-op strong { font-weight: 600; }
+.ck-op p { grid-column: 1; margin: 0; font-size: .92rem; }
+.ck-op em { font-style: normal; font-size: .92rem; font-weight: 600; }
+.ck-chave { grid-row: 1 / 3; grid-column: 2; position: relative; appearance: none; -webkit-appearance: none; width: 52px; height: 32px; margin: 0; border-radius: 999px; background: #8a9082; cursor: pointer; transition: background-color .2s ease; }
+.ck-chave::before { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s var(--ck-ease); }
+.ck-chave:checked { background: #0e0f0c; }
+.ck-chave:checked::before { transform: translateX(20px); background: #a9df63; }
+.ck-dialogo .ck-acoes { margin-top: 28px; justify-content: flex-end; }
+@media (hover: hover) and (pointer: fine) { .ck-b:hover { background: #f0f3ec; } .ck-b.is-verde:hover { background: #98d04f; } }
+
+@media (max-width: 900px) {
+  .ck { flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
+  .ck-acoes { justify-content: flex-end; }
+}
+@media (max-width: 520px) {
+  .ck { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 16px; gap: 12px; }
+  .ck p { font-size: .9rem; line-height: 1.42; }
+  .ck-acoes { display: grid; grid-template-columns: auto 1fr 1fr; }
+  .ck-b { min-height: 44px; padding: 0 10px; font-size: .92rem; }
+  .ck-b.is-texto { padding: 0 6px; }
+  .ck-dialogo .ck-acoes { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .ck.is-fora { transform: none; } }
+
+/* Página "Cookies" */
+.ck-pagina { max-width: 760px; padding: clamp(56px, 9vw, 120px) 0; }
+.ck-pagina h2 { margin-top: 56px; font-size: 1.7rem; letter-spacing: -.03em; }
+.ck-pagina h2 + p, .ck-pagina .acts + p { margin-top: 12px; }
+.ck-pagina dl { margin: 20px 0 0; }
+.ck-pagina dl div { padding: 16px 0; border-top: 1px solid var(--line); }
+.ck-pagina dt { font-weight: 600; }
+.ck-pagina dd { margin: 4px 0 0; color: var(--muted); }
+.ck-pagina code { font-size: .92em; color: var(--ink); white-space: nowrap; }
