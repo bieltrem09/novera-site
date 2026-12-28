@@ -52,7 +52,7 @@
   saldo.form.addEventListener('submit', function (ev) {
     if (!saldo.value) return;
     ev.preventDefault();
-    location.href = 'lp/index.html#saldo=' + saldo.value;
+    location.href = '/lp/#saldo=' + saldo.value;
   });
   saldo.addEventListener('input', function () {
     var d = saldo.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9);

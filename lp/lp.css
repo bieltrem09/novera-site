@@ -76,7 +76,7 @@ input, select {
 }
 input:focus, select:focus { outline: none; border-color: var(--ink); }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
-input[type="range"] { accent-color: var(--ink); min-height: 0; padding: 0; background: none; border: 0; margin: 8px 0 0; }
+input[type="range"] { accent-color: var(--ink); min-height: 24px; padding: 0; background: none; border: 0; margin: 8px 0 0; }
 .calc-error { color: var(--error); font-size: .95rem; margin-top: 4px; }
 .calc-error:empty { display: none; }
 .results { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 20px; }
@@ -196,7 +196,7 @@ input[type="range"] { accent-color: var(--ink); min-height: 0; padding: 0; backg
 .error:not(:empty) { animation: fade-in .2s cubic-bezier(.23,1,.32,1) both; }
 .form-error:empty { display: none; }
 .field .check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-weight: 400; font-size: .92rem; line-height: 1.5; color: var(--ink); cursor: pointer; }
-.field .check input { width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--ink); }
+.field .check input { width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--ink); }
 .done:not([hidden]) { animation: fade-in .32s cubic-bezier(.23,1,.32,1) both; }
 .done h3 { font-size: 1.5rem; margin-bottom: 10px; }
 .done p { color: var(--muted); }

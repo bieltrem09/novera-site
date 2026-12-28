@@ -41,6 +41,11 @@ progress::-moz-progress-bar { background: var(--mint); }
 .status.done { color: var(--paid); }
 .next .status { justify-self: end; }
 
+/* Lugar guardado até o demo.js preencher: a página não pula ao abrir */
+.totals dd:empty::before, .totals .big:empty::before { content: "\00a0"; }
+#ov-next:empty { min-height: 229px; }
+.contracts:empty:not(:has(+ .empty:not([hidden]))) { min-height: 116px; }
+
 .h-sec { margin-top: 8px; }
 .contracts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
 .contract-btn { display: grid; gap: 4px; text-align: left; background: var(--white); border: 2px solid var(--line); border-radius: var(--r-m); padding: 16px 18px; font: inherit; color: inherit; cursor: pointer; min-width: 0; }

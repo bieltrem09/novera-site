@@ -34,7 +34,7 @@ const POLITICA = '2026-12-27'; // versão da política de privacidade aceita no 
     Object.keys(fields).forEach(function (k) {
       var r = rules[k], n = parse(fields[k].value);
       var bad = !(n >= r.min && n <= r.max) || (r.int && n % 1 !== 0);
-      fields[k].setAttribute('aria-invalid', String(bad));
+      fields[k].setAttribute('aria-invalid', String(!!bad));
       if (bad && !error) error = r.msg;
       v[k] = n;
     });
