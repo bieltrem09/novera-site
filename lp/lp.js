@@ -3,7 +3,7 @@
    Endereço vazio = modo de demonstração: nada é enviado nem guardado. */
 const FORM_ENDPOINT = 'https://jsppbzovidufqgjeznwm.supabase.co/rest/v1/rpc/entrar_na_lista';
 const FORM_CHAVE = 'sb_publishable_qf6FjeRNLB11n5Clfajtcw_VsbIt3dv';
-const POLITICA = '2026-12-27'; // versão da política de privacidade aceita no formulário
+const POLITICA = '2026-12-28'; // versão da política de privacidade aceita no formulário
 
 (function () {
   'use strict';

@@ -1,10 +1,10 @@
 /* Aviso de cookies. A escolha fica no navegador da pessoa e pode ser revista pelo rodapé.
-   A medição de uso (Google Analytics) só é carregada neste site e só depois do sim. Enquanto GA
-   estiver vazio, nada é carregado. Ao preencher, atualize também as páginas de cookies e privacidade. */
+   A medição de uso (Google Analytics) só é carregada neste site e só depois do sim. Com GA
+   vazio, nada é carregado. Se isso mudar, atualize também as páginas de cookies e privacidade. */
 (function () {
   'use strict';
   var CHAVE = 'novera-cookies';
-  var GA = ''; // código do Google Analytics (G-...)
+  var GA = 'G-1J806T91H0'; // código do Google Analytics (G-...)
   var VERSAO = 2; // aumente se a finalidade da medição mudar: quem aceitou antes é perguntado de novo
   var escolha = null, aviso = null, dialogo = null, carregado = false;
   function ler() {
